@@ -350,6 +350,18 @@
           <span id="btn-lighttable-cover-text">燈箱</span>
         </button>
 
+        <!-- Open Rangefinder Parallax Simulator -->
+        <button id="btn-open-parallax-cover" type="button" class="glass-panel hover:border-teal-300/50 hover:bg-teal-400/10 transition px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i data-lucide="move-diagonal" class="w-3.5 h-3.5 text-teal-300"></i>
+          <span id="btn-parallax-cover-text">視差模擬</span>
+        </button>
+
+        <!-- Open Street Zone-Focus & Godox iM30 Flash Guide -->
+        <button id="btn-open-zonesnap-cover" type="button" class="glass-panel hover:border-orange-400/50 hover:bg-orange-500/10 transition px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-orange-300"></i>
+          <span id="btn-zonesnap-cover-text">盲拍閃燈</span>
+        </button>
+
         <!-- Buy Me a Coffee (PayMe QR) -->
         <button id="btn-open-coffee-cover" type="button" class="glass-panel hover:border-red-400/50 hover:bg-red-500/10 transition px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <i data-lucide="coffee" class="w-3.5 h-3.5 text-red-300"></i>
@@ -649,6 +661,18 @@
             <span id="btn-lighttable-gallery-text">燈箱</span>
           </button>
 
+          <!-- Open Rangefinder Parallax Simulator -->
+          <button id="btn-open-parallax-gallery" type="button" class="shrink-0 border border-teal-300/30 hover:border-teal-300/60 hover:bg-teal-400/10 text-teal-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="move-diagonal" class="w-4 h-4 text-teal-300"></i>
+            <span id="btn-parallax-gallery-text">視差模擬</span>
+          </button>
+
+          <!-- Open Street Zone-Focus & Godox iM30 Flash Guide -->
+          <button id="btn-open-zonesnap-gallery" type="button" class="shrink-0 border border-orange-400/30 hover:border-orange-400/60 hover:bg-orange-500/10 text-orange-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="zap" class="w-4 h-4 text-orange-300"></i>
+            <span id="btn-zonesnap-gallery-text">盲拍閃燈</span>
+          </button>
+
           <!-- Buy Me a Coffee (PayMe QR) -->
           <button id="btn-open-coffee-gallery" type="button" class="shrink-0 border border-red-400/35 hover:border-red-400/65 hover:bg-red-500/10 text-red-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="coffee" class="w-4 h-4 text-red-300"></i>
@@ -731,7 +755,7 @@
   <!-- =====================================================================
        VIEW 3: FRAME STUDIO (邊框製作室)
        ===================================================================== -->
-  <section id="studio-view" class="hidden min-h-screen bg-[#09090B] text-[#F2F0EA] flex flex-col">
+  <section id="studio-view" class="hidden min-h-screen bg-[#09090B] text-[#F2F0EA] flex flex-col overflow-x-hidden">
     <!-- Top Sticky Navigation -->
     <header class="sticky top-0 z-30 bg-[#0B0B0D]/90 backdrop-blur-xl border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -894,7 +918,7 @@
   <!-- =====================================================================
        VIEW 4: D-76 B&W DARKROOM SIMULATOR (D-76 黑白藥水顯影模擬器)
        ===================================================================== -->
-  <section id="darkroom-view" class="hidden min-h-screen bg-[#080707] text-[#F2F0EA] flex flex-col">
+  <section id="darkroom-view" class="hidden min-h-screen bg-[#080707] text-[#F2F0EA] flex flex-col overflow-x-hidden">
     <!-- Top Sticky Navigation -->
     <header class="sticky top-0 z-30 bg-[#0B0909]/92 backdrop-blur-xl border-b border-amber-500/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -930,7 +954,7 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 items-start">
       <!-- LEFT: Live Preview Canvas + Metrics + Filmstrip -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <div id="d76-dropzone" class="relative rounded-2xl border border-amber-500/20 bg-[#050404] p-4 sm:p-6 flex flex-col items-center justify-center min-h-[360px] sm:min-h-[480px] shadow-[inset_0_0_80px_rgba(120,40,10,0.08)] overflow-hidden transition">
           <div id="d76-empty" class="text-center space-y-3 py-10">
             <i data-lucide="flask-conical" class="w-10 h-10 text-amber-500/70 mx-auto"></i>
@@ -990,7 +1014,7 @@
               <span data-d76-i18n="uploadOther">上傳其他相片</span>
             </label>
           </div>
-          <div id="d76-thumb-strip" class="flex gap-2 overflow-x-auto pb-1"></div>
+          <div id="d76-thumb-strip" class="min-w-0 w-full flex gap-2 overflow-x-auto pb-1"></div>
         </div>
       </div>
 
@@ -1091,7 +1115,7 @@
   <!-- =====================================================================
        VIEW 5: ISO 100-800 GRAIN COARSENESS SIMULATOR (ISO 微粒模擬室)
        ===================================================================== -->
-  <section id="iso-view" class="hidden min-h-screen bg-[#080A0C] text-[#F2F0EA] flex flex-col">
+  <section id="iso-view" class="hidden min-h-screen bg-[#080A0C] text-[#F2F0EA] flex flex-col overflow-x-hidden">
     <header class="sticky top-0 z-30 bg-[#090C10]/92 backdrop-blur-xl border-b border-cyan-500/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -1123,7 +1147,7 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
       <!-- LEFT: Preview + Metrics + Filmstrip -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <div id="iso-dropzone" class="relative rounded-2xl border border-cyan-500/20 bg-[#050608] p-4 sm:p-6 flex flex-col items-center justify-center min-h-[360px] sm:min-h-[480px] overflow-hidden transition">
           <div id="iso-empty" class="text-center space-y-3 py-10">
             <i data-lucide="sparkles" class="w-10 h-10 text-cyan-400/70 mx-auto"></i>
@@ -1178,12 +1202,12 @@
               <span>上傳其他相片</span>
             </label>
           </div>
-          <div id="iso-thumb-strip" class="flex gap-2 overflow-x-auto pb-1"></div>
+          <div id="iso-thumb-strip" class="min-w-0 w-full flex gap-2 overflow-x-auto pb-1"></div>
         </div>
       </div>
 
       <!-- RIGHT: Controls -->
-      <aside class="rounded-2xl bg-[#0F1216] border border-white/10 p-5 space-y-5 lg:sticky lg:top-24">
+      <aside class="relative z-10 rounded-2xl bg-[#0F1216] border border-white/10 p-5 space-y-5 lg:sticky lg:top-24">
         <div class="space-y-1">
           <h2 class="text-sm font-semibold tracking-wide text-white">ISO 100 – 800 微粒粗幼</h2>
           <p class="text-[11px] text-[#8D959E]">即時比較唔同感光度嘅銀鹽顆粒強度與結塊尺寸，可切換彩色或黑白檢視。</p>
@@ -1199,10 +1223,10 @@
         <div class="space-y-2">
           <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#949CA6]">快速檔位</div>
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-iso-page="100" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">100<br><span class="text-[9px] opacity-70">極細</span></button>
-            <button type="button" data-iso-page="200" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">200<br><span class="text-[9px] opacity-70">柔和</span></button>
-            <button type="button" data-iso-page="400" class="iso-page-btn py-2 rounded-lg border border-cyan-500/60 bg-cyan-500/15 text-[11px] font-mono-tech text-cyan-200 transition">400<br><span class="text-[9px] opacity-80">標準</span></button>
-            <button type="button" data-iso-page="800" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">800<br><span class="text-[9px] opacity-70">粗獷</span></button>
+            <button type="button" data-iso-page="100" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">100<br><span class="text-[9px] opacity-70 pointer-events-none">極細</span></button>
+            <button type="button" data-iso-page="200" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">200<br><span class="text-[9px] opacity-70 pointer-events-none">柔和</span></button>
+            <button type="button" data-iso-page="400" class="iso-page-btn py-2 rounded-lg border border-cyan-500/60 bg-cyan-500/15 text-[11px] font-mono-tech text-cyan-200 transition">400<br><span class="text-[9px] opacity-80 pointer-events-none">標準</span></button>
+            <button type="button" data-iso-page="800" class="iso-page-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-cyan-400/50 transition">800<br><span class="text-[9px] opacity-70 pointer-events-none">粗獷</span></button>
           </div>
         </div>
 
@@ -1810,7 +1834,7 @@
   <!-- =====================================================================
        VIEW 8: NEGATIVE TO POSITIVE INVERTER (負片變正片)
        ===================================================================== -->
-  <section id="negpos-view" class="hidden min-h-screen bg-[#0A0809] text-[#F2F0EA] flex flex-col">
+  <section id="negpos-view" class="hidden min-h-screen bg-[#0A0809] text-[#F2F0EA] flex flex-col overflow-x-hidden">
     <header class="sticky top-0 z-30 bg-[#0E0A0C]/92 backdrop-blur-xl border-b border-rose-500/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -1839,7 +1863,7 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
       <!-- LEFT: Upload + Live Inverted Canvas -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <div id="np-dropzone" class="relative rounded-2xl border border-rose-500/20 bg-[#050405] p-4 sm:p-6 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[500px] overflow-hidden transition">
           <div id="np-empty" class="text-center space-y-4 py-10 max-w-md">
             <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center">
@@ -1963,7 +1987,7 @@
   <!-- =====================================================================
        VIEW 9: IPHONE EXIF FILM LIGHT METER (菲林測光機)
        ===================================================================== -->
-  <section id="meter-view" class="hidden min-h-screen bg-[#0A0A08] text-[#F2F0EA] flex flex-col">
+  <section id="meter-view" class="hidden min-h-screen bg-[#0A0A08] text-[#F2F0EA] flex flex-col overflow-x-hidden">
     <header class="sticky top-0 z-30 bg-[#0E0D0A]/92 backdrop-blur-xl border-b border-yellow-500/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -1988,7 +2012,7 @@
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[1fr_370px] gap-6 items-start">
       <!-- LEFT: Upload Photo & Detected EXIF + Quick Scene Presets -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <div id="meter-dropzone" class="rounded-2xl border border-yellow-500/20 bg-[#080806] p-5 text-center space-y-4 transition">
           <input id="meter-file-input" type="file" accept="image/jpeg,image/jpg,image/*" class="hidden" />
           <div id="meter-empty" class="py-8 space-y-3">
@@ -2099,7 +2123,7 @@
   </section>
 
 <!-- ==================== VIEW 10: LEICA M6 DOUBLE EXPOSURE REWIND CALCULATOR ==================== -->
-  <section id="double-view" class="hidden min-h-screen bg-[#0D0D0F] text-[#F5F4F0] pb-20">
+  <section id="double-view" class="hidden min-h-screen bg-[#0D0D0F] text-[#F5F4F0] pb-20 overflow-x-hidden">
     <header class="sticky top-0 z-30 bg-[#0D0D0F]/95 backdrop-blur-xl border-b border-white/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <button id="btn-double-back-camera" type="button" class="glass-panel hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
@@ -2481,6 +2505,409 @@
       </div>
     </div>
   </div>
+
+<!-- ==================== VIEW 12: LEICA M6 RANGEFINDER PARALLAX SIMULATOR ==================== -->
+  <section id="parallax-view" class="hidden min-h-screen bg-[#0B0D10] text-[#F5F4F0] pb-20 overflow-x-hidden">
+    <header class="sticky top-0 z-30 bg-[#0B0D10]/95 backdrop-blur-xl border-b border-teal-400/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <button id="btn-px-back-camera" type="button" class="glass-panel hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>返回相機</span>
+        </button>
+
+        <div class="text-center min-w-0">
+          <p class="text-[10px] font-mono-tech uppercase tracking-[0.22em] text-teal-300 truncate">LEICA M6 · PARALLAX</p>
+          <h2 class="text-sm sm:text-base font-semibold tracking-tight truncate">旁軸視差模擬（遠 / 中 / 近）</h2>
+        </div>
+
+        <button id="btn-px-to-gallery" type="button" class="border border-white/15 hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">作品集</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+      <div class="space-y-1.5">
+        <h3 class="text-lg sm:text-xl font-semibold tracking-tight">點解 Leica 影近嘢，實際相片同眼睛見到會有偏差？</h3>
+        <p class="text-xs sm:text-sm text-[#A6A299] leading-relaxed">
+          Leica M6 係旁軸相機（Rangefinder）：你隻眼望嘅取景窗喺鏡頭<strong class="text-white">上方約 38mm、略偏側約 24mm</strong>（外置 15mm 熱靴取景器更超過 55mm）。拖動距離或者切換「近／中／遠」，即時比較<strong class="text-amber-200">取景窗所見</strong>同<strong class="text-teal-200">菲林實際成像</strong>嘅偏差。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 items-start">
+        <!-- LEFT: Viewfinder vs Film Comparison + Side Optical Geometry -->
+        <div class="min-w-0 space-y-4">
+          <!-- Main Visual: Eye View vs Actual Lens Film Frame -->
+          <div class="bg-[#12161B] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-[11px] font-mono-tech">
+                <span class="flex items-center gap-1 text-amber-200"><span class="w-2.5 h-2.5 rounded-sm border border-amber-300 bg-amber-400/20 inline-block"></span>取景器畫面</span>
+                <span class="flex items-center gap-1 text-teal-200"><span class="w-2.5 h-2.5 rounded-sm border border-teal-300 bg-teal-400/20 inline-block"></span>鏡頭實際成像</span>
+              </div>
+              <span id="px-dist-badge" class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-200">0.7 m · 近距</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Eye View (Viewfinder) -->
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-mono-tech text-amber-200 flex items-center justify-between">
+                  <span>1. 眼睛望到（取景器）</span>
+                  <span id="px-vf-mode-tag" class="text-[10px] opacity-80">M6 亮框已補償</span>
+                </p>
+                <div class="rounded-xl overflow-hidden border border-amber-300/35 bg-[#0A0D11]">
+                  <svg id="px-svg-eye" viewBox="0 0 360 240" class="w-full h-auto block"></svg>
+                </div>
+              </div>
+
+              <!-- Actual Film Exposure (Lens View) -->
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-mono-tech text-teal-200 flex items-center justify-between">
+                  <span>2. 菲林實際影到（鏡頭）</span>
+                  <span id="px-lens-tag" class="text-[10px] opacity-80">35mm</span>
+                </p>
+                <div class="rounded-xl overflow-hidden border border-teal-300/45 bg-[#0A0D11]">
+                  <svg id="px-svg-lens" viewBox="0 0 360 240" class="w-full h-auto block"></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Telemetry Metrics -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="bg-black/35 border border-white/10 rounded-xl p-2.5 text-center">
+                <p class="text-[10px] font-mono-tech text-[#8E8A80]">主體距離</p>
+                <p id="px-m-dist" class="text-sm sm:text-base font-mono-tech font-bold text-white mt-0.5">0.7 m</p>
+              </div>
+              <div class="bg-black/35 border border-white/10 rounded-xl p-2.5 text-center">
+                <p class="text-[10px] font-mono-tech text-[#8E8A80]">畫面垂直偏差</p>
+                <p id="px-m-vert" class="text-sm sm:text-base font-mono-tech font-bold text-rose-300 mt-0.5">約 8.1%</p>
+              </div>
+              <div class="bg-black/35 border border-white/10 rounded-xl p-2.5 text-center">
+                <p class="text-[10px] font-mono-tech text-[#8E8A80]">構圖風險</p>
+                <p id="px-m-risk" class="text-xs sm:text-sm font-mono-tech font-bold text-amber-200 mt-1">易切頭頂 / 偏位</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side View Optical Ray Diagram -->
+          <div class="bg-[#12161B] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-2">
+            <p class="text-[11px] font-mono-tech uppercase tracking-widest text-teal-300">側面光軸幾何示意圖</p>
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#090B0E]">
+              <svg id="px-svg-side" viewBox="0 0 600 175" class="w-full h-auto block"></svg>
+            </div>
+            <p id="px-side-caption" class="text-[11px] text-[#A6A299] leading-relaxed">
+              距離越近（0.7m），取景窗同鏡頭兩條視線嘅夾角越大；前景主體同背景建築之間嘅相對位置亦會跟住移動。
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Controls & Practical Tips -->
+        <aside class="relative z-10 space-y-4">
+          <div class="bg-[#12161B] border border-white/10 rounded-2xl p-5 space-y-5">
+            <!-- Distance Presets -->
+            <div>
+              <label class="text-[11px] font-mono-tech uppercase tracking-wider text-teal-300 block mb-2">1. 選擇拍攝距離（遠 / 中 / 近）</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-px-dist="0.7" class="px-dist-btn py-2.5 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono-tech text-teal-200 transition flex flex-col items-center">
+                  <span class="font-semibold">近距</span>
+                  <span class="text-[10px] opacity-80 mt-0.5 pointer-events-none">0.7m</span>
+                </button>
+                <button type="button" data-px-dist="2.0" class="px-dist-btn py-2.5 rounded-xl border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition flex flex-col items-center">
+                  <span class="font-semibold">中距</span>
+                  <span class="text-[10px] opacity-80 mt-0.5 pointer-events-none">2.0m</span>
+                </button>
+                <button type="button" data-px-dist="10" class="px-dist-btn py-2.5 rounded-xl border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition flex flex-col items-center">
+                  <span class="font-semibold">遠距</span>
+                  <span class="text-[10px] opacity-80 mt-0.5 pointer-events-none">10m+</span>
+                </button>
+              </div>
+              <div class="mt-3 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-mono-tech text-[#A6A299]">
+                  <span>微調距離</span>
+                  <span id="px-slider-val" class="text-teal-200 font-semibold">0.7 m</span>
+                </div>
+                <input id="px-dist-slider" type="range" min="0.7" max="12" step="0.1" value="0.7" class="w-full accent-teal-400 cursor-pointer">
+              </div>
+            </div>
+
+            <!-- Lens Selector -->
+            <div class="pt-4 border-t border-white/10">
+              <label class="text-[11px] font-mono-tech uppercase tracking-wider text-teal-300 block mb-2">2. 選擇鏡頭與取景器</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-px-lens="35" class="px-lens-btn py-2 rounded-lg border border-teal-400/60 bg-teal-500/15 text-xs font-mono-tech text-teal-200 transition">35mm<br><span class="text-[9px] opacity-75 pointer-events-none">機內亮框</span></button>
+                <button type="button" data-px-lens="50" class="px-lens-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition">50mm<br><span class="text-[9px] opacity-75 pointer-events-none">機內亮框</span></button>
+                <button type="button" data-px-lens="15" class="px-lens-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition">15mm<br><span class="text-[9px] opacity-75 pointer-events-none">熱靴外置</span></button>
+              </div>
+            </div>
+
+            <!-- Automatic Parallax Correction Toggle -->
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-medium text-white">M6 自動亮框視差補償</p>
+                <p class="text-[10px] text-[#8E8A80]">外置 15mm 取景器冇此機械連動</p>
+              </div>
+              <button id="btn-px-auto-toggle" type="button" class="px-3 py-1.5 rounded-full border border-teal-400/60 bg-teal-500/20 text-[11px] font-mono-tech text-teal-200 shrink-0 transition">
+                已開啟
+              </button>
+            </div>
+          </div>
+
+          <!-- Practical Tips -->
+          <div class="bg-[#12161B] border border-white/10 rounded-2xl p-5 space-y-2.5 text-xs text-[#C8C6C0] leading-relaxed">
+            <h4 class="text-xs font-mono-tech uppercase tracking-widest text-teal-300">M6 實戰構圖 3 個小貼士</h4>
+            <p><strong class="text-white">近距（0.7m – 1m）：</strong>即使 M6 亮框會自動向右下移動，但鏡頭依然低過對焦窗；拍人像或靜物時，頭頂同左邊記得<strong class="text-amber-200">預鬆少少邊位</strong>。</p>
+            <p><strong class="text-white">前景與背景錯位：</strong>影「前景貼住背景線條」嘅構圖時，記住鏡頭會見到多啲前景物件嘅<strong class="text-teal-200">底部</strong>，並少啲頂部縫隙。</p>
+            <p><strong class="text-white">外置 15mm 取景器：</strong>安裝喺熱靴上距離鏡頭軸心更遠，而且冇自動亮框補償，近距離拍攝時實際相片會比取景器見到<strong class="text-rose-200">明顯偏低一截</strong>。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+<!-- ==================== VIEW 13: STREET ZONE FOCUSING & GODOX iM30 FLASH ==================== -->
+  <section id="zonesnap-view" class="hidden min-h-screen bg-[#0D0C0B] text-[#F5F4F0] pb-20 overflow-x-hidden">
+    <header class="sticky top-0 z-30 bg-[#0D0C0B]/95 backdrop-blur-xl border-b border-orange-400/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <button id="btn-zs-back-camera" type="button" class="glass-panel hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>返回相機</span>
+        </button>
+
+        <div class="text-center min-w-0">
+          <p class="text-[10px] font-mono-tech uppercase tracking-[0.22em] text-orange-300 truncate">ZONE FOCUS &amp; GODOX iM30</p>
+          <h2 class="text-sm sm:text-base font-semibold tracking-tight truncate">街拍盲拍 &amp; 神牛 iM30 閃燈速查</h2>
+        </div>
+
+        <button id="btn-zs-to-gallery" type="button" class="border border-white/15 hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">作品集</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-8">
+      <!-- PART 1: f/8 & 1/250-1/500s DAYLIGHT ZONE FOCUSING -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-amber-300">PART 01 · DAYLIGHT ZONE FOCUSING</p>
+            <h3 class="text-lg sm:text-xl font-semibold tracking-tight mt-0.5">光圈 f/8 · 快門 1/250–1/500s 適合咩陽光盲拍？</h3>
+          </div>
+          <span class="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200">35mm @ f/8 · 預對焦 2m ≈ 1.3–4.5m 清晰</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5 items-start">
+          <!-- Left: Interactive Sun/Weather Match Panel -->
+          <div class="min-w-0 bg-[#151311] border border-white/10 rounded-2xl p-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <p class="text-[10px] font-mono-tech uppercase tracking-wider text-[#A6A299] mb-1.5">選擇菲林 ISO</p>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-zs-iso="100" class="zs-iso-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] transition">100</button>
+                  <button type="button" data-zs-iso="200" class="zs-iso-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] transition">200</button>
+                  <button type="button" data-zs-iso="400" class="zs-iso-btn py-1.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-[11px] font-mono-tech text-amber-200 transition">400</button>
+                  <button type="button" data-zs-iso="800" class="zs-iso-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] transition">800</button>
+                </div>
+              </div>
+              <div>
+                <p class="text-[10px] font-mono-tech uppercase tracking-wider text-[#A6A299] mb-1.5">快門速度</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-zs-sh="250" class="zs-sh-btn py-1.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-[11px] font-mono-tech text-amber-200 transition">1/250s</button>
+                  <button type="button" data-zs-sh="500" class="zs-sh-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] transition">1/500s</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Sunny Result Card -->
+            <div class="rounded-xl bg-amber-500/10 border border-amber-400/35 p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="zs-sun-ev" class="text-xs font-mono-tech font-bold text-amber-200">對應光度：EV 12.0</span>
+                <span id="zs-sun-combo" class="text-[11px] font-mono-tech text-white/80">ISO 400 · f/8 · 1/250s</span>
+              </div>
+              <p id="zs-sun-title" class="text-base sm:text-lg font-semibold text-white">陰天明亮 / 街道漫射日光</p>
+              <p id="zs-sun-desc" class="text-xs text-[#D4D1C7] leading-relaxed">
+                香港常見嘅有雲日頭或者高樓邊緣唔直射陽光嘅街道。如果突然行出猛烈大太陽（EV 15），只需將快門轉快到 1/1000s 或者收光圈去 f/11–f/16。
+              </p>
+            </div>
+
+            <!-- Full EV100 reference bar -->
+            <div class="grid grid-cols-5 gap-1.5 text-center text-[10px] font-mono-tech">
+              <div data-ev-card="11" class="zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2">
+                <div class="text-white/70">EV 11</div><div class="mt-0.5 text-[#A6A299]">厚陰/傍晚</div>
+              </div>
+              <div data-ev-card="12" class="zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2">
+                <div class="text-white/70">EV 12</div><div class="mt-0.5 text-[#A6A299]">陰天有光</div>
+              </div>
+              <div data-ev-card="13" class="zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2">
+                <div class="text-white/70">EV 13</div><div class="mt-0.5 text-[#A6A299]">微陰/散射</div>
+              </div>
+              <div data-ev-card="14" class="zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2">
+                <div class="text-white/70">EV 14</div><div class="mt-0.5 text-[#A6A299]">薄雲晴天</div>
+              </div>
+              <div data-ev-card="15" class="zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2">
+                <div class="text-white/70">EV 15</div><div class="mt-0.5 text-[#A6A299]">猛烈直射</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: f/8 & 1/250-500s Quick Weather Table -->
+          <div class="bg-[#151311] border border-white/10 rounded-2xl p-5 space-y-3">
+            <h4 class="text-xs font-mono-tech uppercase tracking-widest text-amber-300">f/8 · 1/250–1/500s 一表看清</h4>
+            <div class="rounded-xl border border-white/10 overflow-hidden text-xs">
+              <div class="grid grid-cols-[62px_1fr_1fr] bg-white/5 px-3 py-2 font-mono-tech text-[10px] text-[#A6A299]">
+                <span>菲林</span><span>1/250s 啱咩天</span><span>1/500s 啱咩天</span>
+              </div>
+              <div class="divide-y divide-white/5">
+                <div class="grid grid-cols-[62px_1fr_1fr] px-3 py-2.5"><span class="font-mono-tech text-white font-semibold">ISO 100</span><span class="text-[#D4D1C7]">薄雲晴天 (EV14)</span><span class="text-amber-200">猛烈太陽 (EV15)</span></div>
+                <div class="grid grid-cols-[62px_1fr_1fr] px-3 py-2.5"><span class="font-mono-tech text-white font-semibold">ISO 200</span><span class="text-[#D4D1C7]">微陰散射 (EV13)</span><span class="text-amber-200">薄雲晴天 (EV14)</span></div>
+                <div class="grid grid-cols-[62px_1fr_1fr] px-3 py-2.5 bg-white/[0.02]"><span class="font-mono-tech text-amber-300 font-semibold">ISO 400</span><span class="text-[#D4D1C7]">陰天街影 (EV12)</span><span class="text-amber-200">微陰散射 (EV13)</span></div>
+                <div class="grid grid-cols-[62px_1fr_1fr] px-3 py-2.5"><span class="font-mono-tech text-white font-semibold">ISO 800</span><span class="text-[#D4D1C7]">厚陰黃昏 (EV11)</span><span class="text-amber-200">陰天街影 (EV12)</span></div>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#A6A299] leading-relaxed">
+              <strong class="text-white">街拍懶人公式：</strong>香港日頭多變，負片「寧過勿欠」。用 <strong class="text-amber-200">ISO 400 + f/8</strong> 預對焦 <strong class="text-white">2 米</strong>：多雲/蔭位用 <strong class="text-white">1/250s</strong>，行出有陽光嘅街位擰去 <strong class="text-white">1/500s–1/1000s</strong>，舉機就影唔使再對焦！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: GODOX iM30 x LEICA M6 FLASH BLIND-SHOT CALCULATOR -->
+      <div class="space-y-4 pt-4 border-t border-white/10">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-orange-300">PART 02 · GODOX iM30 × LEICA M6</p>
+            <h3 class="text-lg sm:text-xl font-semibold tracking-tight mt-0.5">神牛 iM30 外掛閃光燈盲拍參數計算</h3>
+          </div>
+          <span class="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-red-500/15 border border-red-400/35 text-red-200">⚠ M6 最高閃燈同步：1/50s（閃電符號）</span>
+        </div>
+
+        <!-- Interactive Flat Character Flash & Zone-Focus Simulator -->
+        <div class="bg-[#151311] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="im-sim-title" class="text-[11px] font-mono-tech uppercase tracking-widest text-orange-300">平面公仔閃燈盲拍模擬（光圈 f/8 · 預對焦 2m）</p>
+            <span id="im-sim-verdict" class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">剛好準曝（±0.3 EV）</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-[#0A0908]">
+            <svg id="im-sim-svg" viewBox="0 0 680 230" class="w-full h-auto block"></svg>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A6A299]">
+            <span id="im-sim-caption">公仔站喺 <strong class="text-white">2.0 m</strong>（位於 f/8 景深清晰區內）；以 ISO 400 + iM30 <strong class="text-orange-200">1/4</strong> 閃燈打中，面部亮度剛剛好。</span>
+            <span class="font-mono-tech text-[10px] text-[#8E8A80]">光束會隨功率、ISO 同距離即時改變</span>
+          </div>
+        </div>
+
+        <!-- iM30 Verified Spec Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-mono-tech">
+          <div class="bg-[#151311] border border-white/10 rounded-xl px-3 py-2"><span class="text-[#8E8A80] block text-[9px]">閃光指數 (ISO 100)</span><span class="text-orange-200 font-semibold">GN 16 (米)</span></div>
+          <div class="bg-[#151311] border border-white/10 rounded-xl px-3 py-2"><span class="text-[#8E8A80] block text-[9px]">功率檔位 (7 檔)</span><span class="text-white font-semibold">1/64 – Full</span></div>
+          <div class="bg-[#151311] border border-white/10 rounded-xl px-3 py-2"><span class="text-[#8E8A80] block text-[9px]">色溫 / 回電 (Full)</span><span class="text-white font-semibold">6500K · 3.6s</span></div>
+          <div class="bg-[#151311] border border-white/10 rounded-xl px-3 py-2"><span class="text-[#8E8A80] block text-[9px]">熱靴兼容 / 電池</span><span class="text-emerald-200 font-semibold">單觸點 · AAA×2</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1.15fr] gap-5 items-start">
+          <!-- Interactive Calculator Controls -->
+          <div class="bg-[#151311] border border-white/10 rounded-2xl p-5 space-y-5">
+            <!-- Film ISO 100-800 -->
+            <div>
+              <label class="text-[11px] font-mono-tech uppercase tracking-wider text-orange-300 block mb-2">1. 菲林 ISO（100 – 800）</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-im-iso="100" class="im-iso-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] transition">ISO 100</button>
+                <button type="button" data-im-iso="200" class="im-iso-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] transition">ISO 200</button>
+                <button type="button" data-im-iso="400" class="im-iso-btn py-2 rounded-lg border border-orange-400/60 bg-orange-500/15 text-xs font-mono-tech text-orange-200 transition">ISO 400</button>
+                <button type="button" data-im-iso="800" class="im-iso-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] transition">ISO 800</button>
+              </div>
+            </div>
+
+            <!-- iM30 Power Dial -->
+            <div>
+              <label class="text-[11px] font-mono-tech uppercase tracking-wider text-orange-300 block mb-2">2. iM30 機身功率轉盤（7 檔）</label>
+              <div class="grid grid-cols-7 gap-1">
+                <button type="button" data-im-pwr="64" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">1/64</button>
+                <button type="button" data-im-pwr="32" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">1/32</button>
+                <button type="button" data-im-pwr="16" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">1/16</button>
+                <button type="button" data-im-pwr="8" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">1/8</button>
+                <button type="button" data-im-pwr="4" class="im-pwr-btn py-2 rounded-lg border border-orange-400/60 bg-orange-500/15 text-[10px] font-mono-tech text-orange-200 transition">1/4</button>
+                <button type="button" data-im-pwr="2" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">1/2</button>
+                <button type="button" data-im-pwr="1" class="im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] transition">Full</button>
+              </div>
+            </div>
+
+            <!-- Subject Distance Slider -->
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-[11px] font-mono-tech uppercase tracking-wider text-orange-300">3. 主體距離（米）</span>
+                <span id="im-dist-val" class="font-mono-tech text-sm font-bold text-white">2.0 m</span>
+              </div>
+              <input id="im-dist-slider" type="range" min="0.7" max="6.0" step="0.1" value="2.0" class="w-full accent-orange-400 cursor-pointer">
+              <div class="flex justify-between text-[9px] font-mono-tech text-[#8E8A80] mt-1">
+                <span>0.7m (特寫)</span><span>2.0m (街拍盲拍)</span><span>4.0m</span><span>6.0m</span>
+              </div>
+            </div>
+
+            <!-- Live Calculation Result -->
+            <div class="grid grid-cols-3 gap-2.5 pt-2">
+              <div class="bg-orange-500/10 border border-orange-400/35 rounded-xl p-2.5 text-center flex flex-col items-center justify-center">
+                <p class="text-[10px] font-mono-tech text-orange-200/80">光圈（建議 f/8）</p>
+                <select id="im-aperture-select" aria-label="選擇光圈" class="mt-1 bg-black/50 border border-orange-400/50 rounded-lg px-2 py-1 text-base font-mono-tech font-bold text-white focus:outline-none focus:border-orange-300 cursor-pointer">
+                  <option value="0.95">f/0.95</option>
+                  <option value="1.2">f/1.2</option>
+                  <option value="1.4">f/1.4</option>
+                  <option value="2">f/2</option>
+                  <option value="2.8">f/2.8</option>
+                  <option value="4">f/4</option>
+                  <option value="4.5">f/4.5</option>
+                  <option value="5.6">f/5.6</option>
+                  <option value="8" selected>f/8 建議</option>
+                  <option value="11">f/11</option>
+                  <option value="16">f/16</option>
+                  <option value="22">f/22</option>
+                </select>
+                <p id="im-out-f-exact" class="text-[10px] font-mono-tech text-orange-200 mt-1">計算值 f/8.0</p>
+              </div>
+              <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
+                <p class="text-[10px] font-mono-tech text-[#A6A299]">實際 GN</p>
+                <p id="im-out-gn" class="text-xl font-mono-tech font-bold text-amber-200 mt-0.5">16.0</p>
+                <p id="im-out-gn-note" class="text-[10px] font-mono-tech text-[#8E8A80]">ISO 400 · 1/4</p>
+              </div>
+              <div class="bg-red-500/10 border border-red-400/35 rounded-xl p-3 text-center">
+                <p class="text-[10px] font-mono-tech text-red-200/80">M6 快門</p>
+                <p class="text-xl font-mono-tech font-bold text-red-200 mt-0.5">1/50s</p>
+                <p class="text-[10px] font-mono-tech text-red-200/75">或更慢 (1/30)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-updating Cheat Sheet Table for 100–800 Film @ f/8 & f/5.6 -->
+          <div class="min-w-0 bg-[#151311] border border-white/10 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 id="im-matrix-title" class="text-xs font-mono-tech uppercase tracking-widest text-orange-300">iM30 盲拍距離速查表（固定光圈 f/8）</h4>
+              <span class="text-[10px] font-mono-tech text-[#A6A299]">公式：距離 = 實際 GN ÷ 光圈</span>
+            </div>
+
+            <div class="rounded-xl border border-white/10 overflow-x-auto">
+              <table class="w-full text-center text-[11px] font-mono-tech">
+                <thead>
+                  <tr class="bg-white/5 text-[#A6A299]">
+                    <th class="py-2 px-2 text-left">iM30 檔位</th>
+                    <th class="py-2 px-2">ISO 100</th>
+                    <th class="py-2 px-2">ISO 200</th>
+                    <th class="py-2 px-2 text-orange-200">ISO 400</th>
+                    <th class="py-2 px-2">ISO 800</th>
+                  </tr>
+                </thead>
+                <tbody id="im-matrix-body" class="divide-y divide-white/5"></tbody>
+              </table>
+            </div>
+
+            <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 text-[11px] text-[#C8C6C0] leading-relaxed space-y-1.5">
+              <p><strong class="text-white">街拍黃金組合（夜晚盲拍）：</strong>裝 <strong class="text-orange-200">ISO 400</strong> 菲林，M6 設 <strong class="text-white">f/8 · 1/50s（對焦固定 2m）</strong>，iM30 轉去 <strong class="text-orange-200">1/4</strong> —— 啱晒 <strong class="text-white">2 米</strong> 人像／街拍！</p>
+              <p><strong class="text-white">點樣控制背景光暗？</strong>主體亮度由「<strong>光圈 + 閃燈檔位</strong>」決定；背景環境亮度由「<strong>快門速度（1/50s / 1/30s / 1/15s）</strong>」決定。想夜晚拖出街燈光影可以試 <strong class="text-amber-200">1/15s</strong> 慢快門配閃燈。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
 
 <!-- ==================== MODAL: BUY ME A COFFEE (PAYME QR) ==================== -->
   <div id="coffee-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
@@ -6931,6 +7358,8 @@
         navMeter: '測光機',
         navDouble: '重複曝光',
         navLightTable: '燈箱',
+        navParallax: '視差模擬',
+        navZoneSnap: '盲拍閃燈',
         navCoffee: '請飲咖啡'
       },
       en: {
@@ -7005,6 +7434,8 @@
         navMeter: 'Light Meter',
         navDouble: 'Double Exp',
         navLightTable: 'Light Table',
+        navParallax: 'Parallax',
+        navZoneSnap: 'Zone & Flash',
         navCoffee: 'Coffee'
       },
       zhs: {
@@ -7079,6 +7510,8 @@
         navMeter: '测光表',
         navDouble: '双重曝光',
         navLightTable: '灯箱',
+        navParallax: '视差模拟',
+        navZoneSnap: '盲拍闪灯',
         navCoffee: '请喝咖啡'
       },
       ja: {
@@ -7153,6 +7586,8 @@
         navMeter: '露出計',
         navDouble: '多重露光',
         navLightTable: 'ライトボックス',
+        navParallax: '視差',
+        navZoneSnap: '目測・フラッシュ',
         navCoffee: 'コーヒー'
       },
       th: {
@@ -7227,6 +7662,8 @@
         navMeter: 'วัดแสง',
         navDouble: 'ภาพซ้อน',
         navLightTable: 'กล่องไฟ',
+        navParallax: 'พารัลแลกซ์',
+        navZoneSnap: 'สตรีท & แฟลช',
         navCoffee: 'เลี้ยงกาแฟ'
       }
     };
@@ -7396,6 +7833,10 @@
       setText('btn-double-gallery-text', t.navDouble || '重複曝光');
       setText('btn-lighttable-cover-text', t.navLightTable || '燈箱');
       setText('btn-lighttable-gallery-text', t.navLightTable || '燈箱');
+      setText('btn-parallax-cover-text', t.navParallax || '視差模擬');
+      setText('btn-parallax-gallery-text', t.navParallax || '視差模擬');
+      setText('btn-zonesnap-cover-text', t.navZoneSnap || '盲拍閃燈');
+      setText('btn-zonesnap-gallery-text', t.navZoneSnap || '盲拍閃燈');
       setText('btn-coffee-cover-text', t.navCoffee || '請飲咖啡');
       setText('btn-coffee-gallery-text', t.navCoffee || '請飲咖啡');
       setText('finish-label', AppState.finish === 'silver' ? t.finishSilver : t.finishBlack);
@@ -8932,6 +9373,8 @@
       document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
       document.getElementById('darkroom-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       populateD76Thumbs();
@@ -9138,6 +9581,8 @@
     function updateIsoReadout(p) {
       const el = (id) => document.getElementById(id);
       if (el('iso-page-val')) el('iso-page-val').textContent = `ISO ${p.iso}`;
+      if (el('iso-page-slider') && parseInt(el('iso-page-slider').value, 10) !== p.iso) el('iso-page-slider').value = String(p.iso);
+      if (el('iso-strength-slider')) el('iso-strength-slider').value = String(Math.round(IsoLabState.strength * 100));
       if (el('iso-metric-val')) el('iso-metric-val').textContent = `ISO ${p.iso}`;
       if (el('iso-strength-val')) el('iso-strength-val').textContent = `${Math.round(IsoLabState.strength * 100)}%`;
       const gLabel = p.amp < 6 ? '極細' : p.amp < 10 ? '細緻' : p.amp < 17 ? '標準' : p.amp < 26 ? '明顯' : '粗獷';
@@ -9200,7 +9645,12 @@
       updateIsoReadout(p);
       if (IsoLabState.showOriginal) return;
 
-      const imageData = ctx.getImageData(0, 0, w, h);
+      let imageData;
+      try {
+        imageData = ctx.getImageData(0, 0, w, h);
+      } catch (err) {
+        return;
+      }
       const d = imageData.data;
       const block = Math.max(1, Math.round(p.size * (z > 1 ? Math.sqrt(z) * 1.25 : 1)));
       const gw = Math.ceil(w / block);
@@ -9259,7 +9709,7 @@
 
     function loadIsoImage(url, title) {
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (/^https?:/i.test(String(url || ''))) img.crossOrigin = 'anonymous';
       img.onload = () => {
         IsoLabState.sourceImg = img;
         IsoLabState.sourceTitle = title || 'iso_photo';
@@ -9300,7 +9750,10 @@
       document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
       document.getElementById('iso-view')?.classList.remove('hidden');
+      document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'instant' });
       populateIsoThumbs();
       if (photoUrl) loadIsoImage(photoUrl, photoTitle);
@@ -9335,19 +9788,36 @@
       document.getElementById('btn-iso-mode-bw')?.addEventListener('click', () => { IsoLabState.mode = 'bw'; scheduleIsoRender(); });
       document.querySelectorAll('.iso-page-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          IsoLabState.iso = parseInt(btn.dataset.isoPage, 10);
-          document.getElementById('iso-page-slider').value = IsoLabState.iso;
+          const val = parseInt(btn.dataset.isoPage, 10);
+          if (!Number.isFinite(val)) return;
+          IsoLabState.iso = val;
+          const sl = document.getElementById('iso-page-slider');
+          if (sl) sl.value = String(val);
+          updateIsoReadout(getIsoParams());
           scheduleIsoRender();
         });
       });
-      document.getElementById('iso-page-slider')?.addEventListener('input', (e) => {
-        IsoLabState.iso = parseInt(e.target.value, 10);
+      const onIsoSlider = (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isFinite(val)) return;
+        IsoLabState.iso = val;
+        updateIsoReadout(getIsoParams());
         scheduleIsoRender();
-      });
-      document.getElementById('iso-strength-slider')?.addEventListener('input', (e) => {
-        IsoLabState.strength = parseInt(e.target.value, 10) / 100;
+      };
+      const isoPageSlider = document.getElementById('iso-page-slider');
+      isoPageSlider?.addEventListener('input', onIsoSlider);
+      isoPageSlider?.addEventListener('change', onIsoSlider);
+
+      const onIsoStrength = (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isFinite(val)) return;
+        IsoLabState.strength = val / 100;
+        updateIsoReadout(getIsoParams());
         scheduleIsoRender();
-      });
+      };
+      const isoStrengthSlider = document.getElementById('iso-strength-slider');
+      isoStrengthSlider?.addEventListener('input', onIsoStrength);
+      isoStrengthSlider?.addEventListener('change', onIsoStrength);
       const zBtn = document.getElementById('btn-iso-zoom');
       zBtn?.addEventListener('click', () => {
         IsoLabState.zoom = IsoLabState.zoom === 1 ? 2 : IsoLabState.zoom === 2 ? 4 : 1;
@@ -9415,6 +9885,8 @@
       document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
       document.getElementById('focal-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (window.lucide) lucide.createIcons();
@@ -9633,6 +10105,8 @@
       document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
       document.getElementById('aperture-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateApertureSim();
@@ -9882,6 +10356,8 @@
       document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
       document.getElementById('negpos-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (window.lucide) lucide.createIcons();
@@ -10195,6 +10671,8 @@
         document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -10202,6 +10680,8 @@
         document.getElementById('meter-view')?.classList.add('hidden');
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -10436,12 +10916,16 @@
       document.getElementById('btn-double-back-camera')?.addEventListener('click', () => {
         document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
       document.getElementById('btn-double-to-gallery')?.addEventListener('click', () => {
         document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -10757,12 +11241,16 @@
       document.getElementById('btn-lt-back-camera')?.addEventListener('click', () => {
         releaseLtWakeLock();
         document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
       document.getElementById('btn-lt-to-gallery')?.addEventListener('click', () => {
         releaseLtWakeLock();
         document.getElementById('lighttable-view')?.classList.add('hidden');
+      document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -10905,6 +11393,587 @@
     })();
 
   
+  
+    // ==================== LEICA M6 RANGEFINDER PARALLAX SIMULATOR ====================
+    const ParallaxState = {
+      dist: 0.7,     // meters (0.7 .. 12)
+      lens: 35,      // 15 | 35 | 50
+      autoComp: true // M6 brightline auto parallax correction (not available on external 15mm VF)
+    };
+
+    function buildFlatStreetScene(opts) {
+      // Pure flat vector street scene (background building + tree + horizon + foreground person)
+      // shiftX/shiftY = lens perspective offset relative to viewfinder
+      const { fgX, fgY, fgScale, bgShiftX, bgShiftY, showFrameOverlay, overlayColor, overlayLabel, cropBox } = opts;
+      const sx = bgShiftX || 0;
+      const sy = bgShiftY || 0;
+      const frameRect = showFrameOverlay ? `
+        <rect x="${(cropBox.x).toFixed(1)}" y="${(cropBox.y).toFixed(1)}" width="${cropBox.w.toFixed(1)}" height="${cropBox.h.toFixed(1)}" fill="none" stroke="${overlayColor}" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <rect x="${(cropBox.x + 4).toFixed(1)}" y="${(cropBox.y + 4).toFixed(1)}" width="128" height="16" rx="3" fill="rgba(0,0,0,0.68)"/>
+        <text x="${(cropBox.x + 9).toFixed(1)}" y="${(cropBox.y + 15).toFixed(1)}" fill="${overlayColor}" font-size="9.5" font-family="monospace">${overlayLabel}</text>
+      ` : '';
+
+      return `
+        <!-- Sky -->
+        <rect width="360" height="240" fill="#17202B"/>
+        <g transform="translate(${sx.toFixed(1)}, ${sy.toFixed(1)})">
+          <circle cx="290" cy="48" r="22" fill="#FDE68A" opacity="0.88"/>
+          <!-- Distant buildings (background plane) -->
+          <rect x="-20" y="92" width="68" height="155" fill="#232B36"/>
+          <rect x="52" y="72" width="76" height="175" fill="#2B3442"/>
+          <rect x="218" y="80" width="66" height="168" fill="#252E3B"/>
+          <rect x="290" y="64" width="90" height="184" fill="#1E2530"/>
+          <!-- Background window grid -->
+          <rect x="64" y="86" width="12" height="14" rx="1" fill="#465466"/>
+          <rect x="84" y="86" width="12" height="14" rx="1" fill="#F59E0B" opacity="0.5"/>
+          <rect x="104" y="86" width="12" height="14" rx="1" fill="#465466"/>
+          <rect x="232" y="98" width="12" height="14" rx="1" fill="#465466"/>
+          <rect x="254" y="98" width="12" height="14" rx="1" fill="#FDE68A" opacity="0.4"/>
+          <!-- Street sign horizontal reference line (helps see parallax!) -->
+          <line x1="-20" y1="126" x2="380" y2="126" stroke="#3B495B" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Tree -->
+          <rect x="150" y="130" width="8" height="58" fill="#3B2F2F"/>
+          <circle cx="154" cy="118" r="24" fill="#2D4B43"/>
+          <!-- Ground / pavement -->
+          <rect x="-20" y="180" width="400" height="80" fill="#1A1E24"/>
+          <line x1="-20" y1="180" x2="380" y2="180" stroke="#475569" stroke-width="1.5"/>
+        </g>
+
+        <!-- Foreground subject (person) -->
+        <g transform="translate(${fgX.toFixed(1)}, ${fgY.toFixed(1)}) scale(${fgScale.toFixed(3)})">
+          <!-- Torso -->
+          <path d="M -30 48 C -30 16, 30 16, 30 48 L 36 140 L -36 140 Z" fill="#E2E8F0"/>
+          <!-- Camera strap & Leica silhouette -->
+          <line x1="-18" y1="26" x2="0" y2="62" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="18" y1="26" x2="0" y2="62" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="-14" y="56" width="28" height="17" rx="2.5" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+          <circle cx="2" cy="64.5" r="5" fill="#475569"/>
+          <!-- Head -->
+          <circle cx="0" cy="-12" r="24" fill="#F1C6A8"/>
+          <!-- Cap -->
+          <path d="M -25 -16 C -24 -38, 24 -38, 25 -16 Z" fill="#334155"/>
+          <rect x="-26" y="-18" width="52" height="5" rx="2" fill="#E21A22"/>
+          <!-- Eyes alignment marker -->
+          <circle cx="-7" cy="-10" r="2" fill="#1E293B"/>
+          <circle cx="7" cy="-10" r="2" fill="#1E293B"/>
+        </g>
+
+        <!-- Subtle crosshair center -->
+        <line x1="173" y1="120" x2="187" y2="120" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+        <line x1="180" y1="113" x2="180" y2="127" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+        ${frameRect}
+      `;
+    }
+
+    function renderParallaxSimulator() {
+      const { dist, lens, autoComp } = ParallaxState;
+      const isExt15 = lens === 15;
+      const effectiveComp = autoComp && !isExt15;
+
+      // Physical offset (meters): M6 built-in VF ~38mm vertical, ~24mm horizontal; external 15mm shoe VF ~58mm vertical
+      const vOffM = isExt15 ? 0.058 : 0.038;
+      const hOffM = isExt15 ? 0.004 : 0.024;
+      // Sensor size: 36x24mm
+      const fovV = (24 / lens) * dist; // vertical span at subject plane (m)
+      const fovH = (36 / lens) * dist; // horizontal span at subject plane (m)
+
+      const vertFrac = vOffM / fovV; // fraction of frame height shifted
+      const horizFrac = hOffM / fovH;
+      const vertPct = Math.min(45, vertFrac * 100);
+      const horizPct = Math.min(35, horizFrac * 100);
+
+      // Update pixel shift inside 360x240 SVG
+      const shiftY = vertFrac * 240; // lens sees subject HIGHER in raw frame if VF is above lens
+      const shiftX = horizFrac * 360;
+
+      // Foreground subject scale changes smoothly with distance
+      const fgScale = dist <= 1.0 ? 1.12 - (dist - 0.7) * 0.35 : dist <= 3.0 ? 1.01 - (dist - 1.0) * 0.22 : Math.max(0.32, 0.57 - (dist - 3.0) * 0.03);
+      const fgBaseX = 180;
+      const fgBaseY = dist <= 1.0 ? 124 : dist <= 3.0 ? 132 : 144;
+
+      // Eye View (Viewfinder) SVG
+      const eyeSvg = document.getElementById('px-svg-eye');
+      if (eyeSvg) {
+        // Show where the actual film frame lands relative to the viewfinder
+        const cropShiftY = effectiveComp ? 0 : shiftY * 0.85;
+        const cropShiftX = effectiveComp ? 0 : shiftX * 0.85;
+        eyeSvg.innerHTML = buildFlatStreetScene({
+          fgX: fgBaseX,
+          fgY: fgBaseY,
+          fgScale,
+          bgShiftX: 0,
+          bgShiftY: 0,
+          showFrameOverlay: true,
+          overlayColor: '#5EEAD4',
+          overlayLabel: effectiveComp ? '亮框已向右下補償' : '實際菲林範圍',
+          cropBox: {
+            x: 12 + Math.min(26, cropShiftX),
+            y: 10 + Math.min(34, cropShiftY),
+            w: 336 - Math.min(26, cropShiftX),
+            h: 220 - Math.min(34, cropShiftY)
+          }
+        });
+      }
+
+      // Actual Lens Film Photo SVG
+      const lensSvg = document.getElementById('px-svg-lens');
+      if (lensSvg) {
+        // Lens sits below & right of viewfinder -> subject shifts UP slightly relative to center when uncompensated
+        const residualY = effectiveComp ? -shiftY * 0.38 : -shiftY * 0.92;
+        const residualX = effectiveComp ? -shiftX * 0.32 : -shiftX * 0.85;
+        lensSvg.innerHTML = buildFlatStreetScene({
+          fgX: fgBaseX + residualX,
+          fgY: fgBaseY + residualY,
+          fgScale,
+          // Background shifts much less than foreground (true parallax!)
+          bgShiftX: residualX * 0.14,
+          bgShiftY: residualY * 0.14,
+          showFrameOverlay: false
+        });
+      }
+
+      // Side-view optical geometry SVG
+      const sideSvg = document.getElementById('px-svg-side');
+      if (sideSvg) {
+        const subX = 140 + Math.min(390, ((dist - 0.7) / 11.3) * 390);
+        const vfY = isExt15 ? 48 : 66;
+        const lensY = 104;
+        const subMidY = 92;
+        const angleDeg = (Math.atan2(vOffM, dist) * 180 / Math.PI).toFixed(1);
+        sideSvg.innerHTML = `
+          <!-- Optical axis baseline -->
+          <line x1="70" y1="${lensY}" x2="565" y2="${lensY}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+          <!-- Camera body side profile -->
+          <rect x="42" y="60" width="38" height="62" rx="5" fill="#272A30" stroke="#64748B" stroke-width="1.5"/>
+          <rect x="80" y="${lensY - 12}" width="22" height="24" rx="2" fill="#1E2126" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- Viewfinder / external shoe VF -->
+          <rect x="46" y="${vfY - 10}" width="28" height="${isExt15 ? 16 : 12}" rx="3" fill="${isExt15 ? '#FB7185' : '#F59E0B'}" opacity="0.88"/>
+          <text x="26" y="${vfY + 1}" text-anchor="end" fill="#FDE68A" font-size="9" font-family="monospace">眼睛</text>
+          <text x="26" y="${lensY + 3}" text-anchor="end" fill="#5EEAD4" font-size="9" font-family="monospace">鏡頭</text>
+
+          <!-- Ray from Eye VF to subject -->
+          <line x1="74" y1="${vfY}" x2="${subX.toFixed(1)}" y2="${subMidY}" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <!-- Ray from Lens to subject -->
+          <line x1="102" y1="${lensY}" x2="${subX.toFixed(1)}" y2="${subMidY}" stroke="#5EEAD4" stroke-width="2"/>
+
+          <!-- Vertical offset indicator -->
+          <line x1="112" y1="${vfY}" x2="112" y2="${lensY}" stroke="#FB7185" stroke-width="1.5"/>
+          <text x="116" y="${((vfY + lensY) / 2 + 3).toFixed(1)}" fill="#FDA4AF" font-size="9" font-family="monospace">${Math.round(vOffM * 1000)}mm</text>
+
+          <!-- Subject silhouette -->
+          <circle cx="${subX.toFixed(1)}" cy="72" r="10" fill="#E2E8F0"/>
+          <rect x="${(subX - 10).toFixed(1)}" y="84" width="20" height="42" rx="6" fill="#CBD5E1"/>
+          <text x="${subX.toFixed(1)}" y="148" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="monospace">${dist.toFixed(1)} m</text>
+
+          <!-- Angle badge -->
+          <rect x="442" y="14" width="142" height="24" rx="6" fill="rgba(20,184,166,0.16)" stroke="rgba(94,234,212,0.4)"/>
+          <text x="513" y="30" text-anchor="middle" fill="#5EEAD4" font-size="10.5" font-family="monospace">視差夾角 θ ≈ ${angleDeg}°</text>
+        `;
+      }
+
+      // Text readouts
+      const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const distLabel = dist <= 1.0 ? '近距' : dist <= 3.5 ? '中距' : '遠距';
+      setEl('px-dist-badge', `${dist.toFixed(1)} m · ${distLabel}`);
+      setEl('px-slider-val', `${dist.toFixed(1)} m`);
+      setEl('px-m-dist', `${dist.toFixed(1)} m`);
+      setEl('px-m-vert', `約 ${vertPct.toFixed(1)}%`);
+      setEl('px-lens-tag', lens === 15 ? '15mm 外置' : `${lens}mm`);
+      setEl('px-vf-mode-tag', isExt15 ? '無自動補償' : (autoComp ? 'M6 亮框已補償' : '未補償參考'));
+
+      const riskEl = document.getElementById('px-m-risk');
+      if (riskEl) {
+        if (vertPct >= 7) {
+          riskEl.textContent = isExt15 ? '嚴重切頭！需留邊' : '明顯偏差・留邊';
+          riskEl.className = 'text-xs sm:text-sm font-mono-tech font-bold text-rose-300 mt-1';
+        } else if (vertPct >= 3) {
+          riskEl.textContent = '輕微偏移・可接受';
+          riskEl.className = 'text-xs sm:text-sm font-mono-tech font-bold text-amber-200 mt-1';
+        } else {
+          riskEl.textContent = '幾乎重合・放心影';
+          riskEl.className = 'text-xs sm:text-sm font-mono-tech font-bold text-emerald-300 mt-1';
+        }
+      }
+
+      // Button active states
+      document.querySelectorAll('.px-dist-btn').forEach(b => {
+        const val = parseFloat(b.dataset.pxDist);
+        const active = Math.abs(val - dist) < 0.08;
+        b.className = active
+          ? 'px-dist-btn py-2.5 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono-tech text-teal-200 transition flex flex-col items-center'
+          : 'px-dist-btn py-2.5 rounded-xl border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition flex flex-col items-center';
+      });
+      document.querySelectorAll('.px-lens-btn').forEach(b => {
+        const active = parseInt(b.dataset.pxLens, 10) === lens;
+        b.className = active
+          ? 'px-lens-btn py-2 rounded-lg border border-teal-400/60 bg-teal-500/15 text-xs font-mono-tech text-teal-200 transition'
+          : 'px-lens-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-teal-400/50 transition';
+      });
+
+      const autoBtn = document.getElementById('btn-px-auto-toggle');
+      if (autoBtn) {
+        if (isExt15) {
+          autoBtn.textContent = '外置鏡不支援';
+          autoBtn.disabled = true;
+          autoBtn.className = 'px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-[11px] font-mono-tech text-[#8E8A80] shrink-0 cursor-not-allowed';
+        } else {
+          autoBtn.disabled = false;
+          autoBtn.textContent = autoComp ? '已開啟' : '已關閉';
+          autoBtn.className = autoComp
+            ? 'px-3 py-1.5 rounded-full border border-teal-400/60 bg-teal-500/20 text-[11px] font-mono-tech text-teal-200 shrink-0 transition'
+            : 'px-3 py-1.5 rounded-full border border-white/20 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] shrink-0 transition';
+        }
+      }
+    }
+
+    function openParallaxView() {
+      ['cover-view', 'gallery-view', 'studio-view', 'darkroom-view', 'iso-view', 'focal-view', 'aperture-view', 'negpos-view', 'meter-view', 'double-view', 'lighttable-view', 'lightbox-modal'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+      document.body.style.overflow = '';
+      document.getElementById('parallax-view')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderParallaxSimulator();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    (function bindParallaxUI() {
+      document.getElementById('btn-open-parallax-cover')?.addEventListener('click', openParallaxView);
+      document.getElementById('btn-open-parallax-gallery')?.addEventListener('click', openParallaxView);
+      document.getElementById('btn-px-back-camera')?.addEventListener('click', () => {
+        document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('cover-view')?.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      document.getElementById('btn-px-to-gallery')?.addEventListener('click', () => {
+        document.getElementById('parallax-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('gallery-view')?.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      document.querySelectorAll('.px-dist-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ParallaxState.dist = parseFloat(btn.dataset.pxDist) || 0.7;
+          const sl = document.getElementById('px-dist-slider');
+          if (sl) sl.value = String(ParallaxState.dist);
+          renderParallaxSimulator();
+        });
+      });
+      const pxSlider = document.getElementById('px-dist-slider');
+      const onPxSlide = (e) => {
+        ParallaxState.dist = parseFloat(e.target.value) || 0.7;
+        renderParallaxSimulator();
+      };
+      pxSlider?.addEventListener('input', onPxSlide);
+      pxSlider?.addEventListener('change', onPxSlide);
+
+      document.querySelectorAll('.px-lens-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ParallaxState.lens = parseInt(btn.dataset.pxLens, 10) || 35;
+          renderParallaxSimulator();
+        });
+      });
+      document.getElementById('btn-px-auto-toggle')?.addEventListener('click', () => {
+        if (ParallaxState.lens === 15) return;
+        ParallaxState.autoComp = !ParallaxState.autoComp;
+        renderParallaxSimulator();
+      });
+    })();
+
+  
+    // ==================== STREET ZONE FOCUSING & GODOX iM30 FLASH ====================
+    const ZoneSnapState = {
+      sunIso: 400,
+      sunShutter: 250, // 250 or 500 (1/250s or 1/500s)
+      imIso: 400,
+      imPowerDenom: 4, // 64, 32, 16, 8, 4, 2, 1 (Full)
+      imDist: 2.0,
+      imAperture: 8.0
+    };
+
+    const EV_SUN_INFO = {
+      11: { title: '厚陰天 / 黃昏前', desc: '全天密雲、黃昏前街巷或深色騎樓邊緣，光線柔弱，適合用較高 ISO 保持安全快門。' },
+      12: { title: '陰天明亮 / 街道漫射日光', desc: '香港常見嘅有雲日頭或者高樓蔭位，冇刺眼太陽但光線均勻，用 ISO 400 + f/8 + 1/250s 非常輕鬆盲拍。' },
+      13: { title: '微陰 / 薄雲散射光', desc: '太陽剛被薄雲遮住、物體只有好淡嘅影子；喺開闊街道唔使點收光圈，舉機即影。' },
+      14: { title: '薄雲晴天 / 柔和陽光', desc: '有清晰但邊緣較軟嘅影子，街拍黃金天氣！用 ISO 200 (1/500s) 或 ISO 100 (1/250s) 啱啱好。' },
+      15: { title: '猛烈直射太陽 / 大晴天', desc: '夏日正午、海邊或無遮擋馬路（銳利硬影子）；ISO 100 用 f/8 + 1/500s 剛剛準曝，ISO 400 建議推去 f/11–16 或 1/1000s。' }
+    };
+
+    function renderZoneSnap() {
+      const { sunIso, sunShutter, imIso, imPowerDenom, imDist, imAperture } = ZoneSnapState;
+      // EV100 = log2(8^2 * shutter) - log2(iso / 100)
+      const ev100 = Math.round(Math.log2(64 * sunShutter) - Math.log2(sunIso / 100));
+      const info = EV_SUN_INFO[Math.max(11, Math.min(15, ev100))];
+
+      const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setEl('zs-sun-ev', `對應光度：EV ${ev100}.0`);
+      setEl('zs-sun-combo', `ISO ${sunIso} · f/8 · 1/${sunShutter}s`);
+      setEl('zs-sun-title', info.title);
+      setEl('zs-sun-desc', info.desc);
+
+      document.querySelectorAll('.zs-iso-btn').forEach(b => {
+        const active = parseInt(b.dataset.zsIso, 10) === sunIso;
+        b.className = active
+          ? 'zs-iso-btn py-1.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-[11px] font-mono-tech text-amber-200 transition'
+          : 'zs-iso-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-amber-400/40 transition';
+      });
+      document.querySelectorAll('.zs-sh-btn').forEach(b => {
+        const active = parseInt(b.dataset.zsSh, 10) === sunShutter;
+        b.className = active
+          ? 'zs-sh-btn py-1.5 rounded-lg border border-amber-400/60 bg-amber-500/15 text-[11px] font-mono-tech text-amber-200 transition'
+          : 'zs-sh-btn py-1.5 rounded-lg border border-white/15 bg-black/30 text-[11px] font-mono-tech text-[#C8C6C0] hover:border-amber-400/40 transition';
+      });
+      document.querySelectorAll('.zs-ev-card').forEach(c => {
+        const active = parseInt(c.dataset.evCard, 10) === ev100;
+        c.className = active
+          ? 'zs-ev-card rounded-lg border border-amber-400/80 bg-amber-500/20 p-2 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+          : 'zs-ev-card rounded-lg border border-white/10 bg-black/30 p-2 opacity-60';
+      });
+
+      // Godox iM30 Flash Math (GN16 @ ISO 100, meters)
+      const gn100 = 16;
+      const effGn = gn100 * Math.sqrt(1 / imPowerDenom) * Math.sqrt(imIso / 100);
+      const exactF = effGn / imDist;
+      const stops = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
+      let nearestF = stops[0], minDiff = 999;
+      stops.forEach(s => {
+        const diff = Math.abs(Math.log2(exactF / s));
+        if (diff < minDiff) { minDiff = diff; nearestF = s; }
+      });
+
+      setEl('im-dist-val', `${imDist.toFixed(1)} m`);
+      setEl('im-out-gn', effGn.toFixed(1));
+      setEl('im-out-gn-note', `ISO ${imIso} · ${imPowerDenom === 1 ? 'Full' : `1/${imPowerDenom}`}`);
+      const apSel = document.getElementById('im-aperture-select');
+      if (apSel && parseFloat(apSel.value) !== imAperture) apSel.value = String(imAperture);
+      setEl('im-out-f-exact', exactF < 0.85 ? `唔夠光 (需開大功率)` : exactF > 28 ? `太光 (需降功率)` : `準曝約 f/${exactF.toFixed(1)}`);
+      setEl('im-sim-title', `平面公仔閃燈盲拍模擬（光圈 f/${imAperture} · 預對焦 2m）`);
+      setEl('im-matrix-title', `iM30 盲拍距離速查表（固定光圈 f/${imAperture}）`);
+
+      document.querySelectorAll('.im-iso-btn').forEach(b => {
+        const active = parseInt(b.dataset.imIso, 10) === imIso;
+        b.className = active
+          ? 'im-iso-btn py-2 rounded-lg border border-orange-400/60 bg-orange-500/15 text-xs font-mono-tech text-orange-200 transition'
+          : 'im-iso-btn py-2 rounded-lg border border-white/15 bg-black/30 text-xs font-mono-tech text-[#C8C6C0] hover:border-orange-400/40 transition';
+      });
+      document.querySelectorAll('.im-pwr-btn').forEach(b => {
+        const active = parseInt(b.dataset.imPwr, 10) === imPowerDenom;
+        b.className = active
+          ? 'im-pwr-btn py-2 rounded-lg border border-orange-400/60 bg-orange-500/15 text-[10px] font-mono-tech text-orange-200 transition'
+          : 'im-pwr-btn py-2 rounded-lg border border-white/15 bg-black/30 text-[10px] font-mono-tech text-[#C8C6C0] hover:border-orange-400/40 transition';
+      });
+
+      // Render Flat Character Flash & Zone-Focus SVG Simulator (at fixed f/8 reference)
+      const simSvg = document.getElementById('im-sim-svg');
+      if (simSvg) {
+        const targetF = imAperture;
+        const evDiff = Math.log2(effGn / (targetF * imDist)) * 2; // stops over/under at chosen aperture
+        const charX = 155 + ((imDist - 0.7) / 5.3) * 440; // maps 0.7m..6.0m -> 155..595
+        const charScale = 1.08 - ((imDist - 0.7) / 5.3) * 0.24;
+        // Real hyperfocal DoF formula for 35mm lens focused at 2.0m (CoC = 0.03mm)
+        const hyperM = (35 * 35) / (targetF * 0.03) / 1000;
+        const nearM = Math.max(0.7, (2.0 * (hyperM - 0.035)) / (hyperM + 2.0 - 2 * 0.035));
+        const farM = hyperM <= 2.0 ? 6.0 : Math.min(6.0, (2.0 * (hyperM - 0.035)) / (hyperM - 2.0));
+        const inSharpZone = imDist >= nearM && imDist <= farM;
+
+        // Character exposure brightness & flash cone opacity from evDiff
+        const clampedDiff = Math.max(-2.5, Math.min(2.5, evDiff));
+        const faceLit = Math.max(0.28, Math.min(1.0, 0.72 + clampedDiff * 0.16));
+        const overblown = evDiff > 1.0;
+        const underlit = evDiff < -1.0;
+        const shirtCol = overblown ? '#FFFFFF' : underlit ? '#475569' : '#E2E8F0';
+        const skinCol = overblown ? '#FFF7ED' : underlit ? '#7C6253' : '#F2C7A8';
+        const coneOpacity = Math.max(0.08, Math.min(0.45, 0.12 + (Math.log2(64 / imPowerDenom) / 6) * 0.28));
+        const reachX = Math.min(660, 118 + effGn * 26);
+
+        // Update verdict pill & caption
+        const verdictEl = document.getElementById('im-sim-verdict');
+        if (verdictEl) {
+          const sign = evDiff >= 0 ? '+' : '';
+          if (Math.abs(evDiff) <= 0.6) {
+            verdictEl.textContent = `f/${targetF} 剛好準曝（${sign}${evDiff.toFixed(1)} EV）`;
+            verdictEl.className = 'text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200';
+          } else if (evDiff > 0.6) {
+            verdictEl.textContent = `f/${targetF} 太光過曝（${sign}${evDiff.toFixed(1)} EV）`;
+            verdictEl.className = 'text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200';
+          } else {
+            verdictEl.textContent = `f/${targetF} 太暗欠曝（${evDiff.toFixed(1)} EV）`;
+            verdictEl.className = 'text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200';
+          }
+        }
+        const capEl = document.getElementById('im-sim-caption');
+        if (capEl) {
+          const farTxt = farM >= 5.95 ? '∞' : `${farM.toFixed(1)}m`;
+          const zoneTxt = inSharpZone ? `位於 f/${targetF} 清晰區（${nearM.toFixed(1)}–${farTxt}）` : `超出 f/${targetF} 預對焦 2m 清晰區（${nearM.toFixed(1)}–${farTxt}）`;
+          const actTxt = Math.abs(evDiff) <= 0.6 ? '公仔面部亮度啱啱好！' : evDiff > 0.6 ? '建議降低閃燈功率或行遠少少。' : '建議調高閃燈功率或行近少少。';
+          capEl.innerHTML = `公仔企喺 <strong class="text-white">${imDist.toFixed(1)} m</strong>（${zoneTxt}）· ${actTxt}`;
+        }
+
+        // Sharp zone x range for 1.3m..4.5m
+        const zStart = 155 + ((nearM - 0.7) / 5.3) * 440;
+        const zEnd = 155 + ((farM - 0.7) / 5.3) * 440;
+
+        simSvg.innerHTML = `
+          <defs>
+            <linearGradient id="imFlashBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFE8A3" stop-opacity="${coneOpacity.toFixed(2)}"/>
+              <stop offset="70%" stop-color="#FFD27D" stop-opacity="${(coneOpacity * 0.45).toFixed(2)}"/>
+              <stop offset="100%" stop-color="#FFD27D" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="imFaceGlow" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#FFFBEB" stop-opacity="${(overblown ? 0.85 : faceLit * 0.42).toFixed(2)}"/>
+              <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Night Hong Kong street background -->
+          <rect width="680" height="230" fill="#0E1219"/>
+          <rect x="0" y="76" width="95" height="114" fill="#171E28"/>
+          <rect x="115" y="48" width="120" height="142" fill="#1B2330"/>
+          <rect x="260" y="64" width="110" height="126" fill="#151C26"/>
+          <rect x="405" y="40" width="135" height="150" fill="#1A222E"/>
+          <rect x="565" y="68" width="115" height="122" fill="#161D27"/>
+          <!-- Warm street windows -->
+          <rect x="135" y="68" width="14" height="18" rx="1" fill="#F59E0B" opacity="0.28"/>
+          <rect x="165" y="68" width="14" height="18" rx="1" fill="#FDE68A" opacity="0.22"/>
+          <rect x="430" y="62" width="14" height="18" rx="1" fill="#F59E0B" opacity="0.32"/>
+          <rect x="462" y="92" width="14" height="18" rx="1" fill="#FDE68A" opacity="0.2"/>
+          <!-- Ground / pavement -->
+          <rect x="0" y="182" width="680" height="48" fill="#151413"/>
+          <line x1="0" y1="182" x2="680" y2="182" stroke="#3F3D39" stroke-width="1.5"/>
+
+          <!-- f/8 Zone Focus sharp range bar on ground (1.3m - 4.5m) -->
+          <rect x="${zStart.toFixed(1)}" y="184" width="${(zEnd - zStart).toFixed(1)}" height="8" rx="4" fill="rgba(52,211,153,0.28)" stroke="rgba(52,211,153,0.75)" stroke-width="1"/>
+          <text x="${((zStart + zEnd) / 2).toFixed(1)}" y="206" text-anchor="middle" fill="#6EE7B7" font-size="9.5" font-family="monospace">f/${targetF} 預對焦 2m 清晰區（${nearM.toFixed(1)}m – ${farM >= 5.95 ? '∞' : farM.toFixed(1) + 'm'}）</text>
+
+          <!-- Distance tick markers -->
+          <text x="155" y="220" text-anchor="middle" fill="#8E8A80" font-size="9" font-family="monospace">0.7m</text>
+          <text x="263" y="220" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="monospace">2.0m</text>
+          <text x="429" y="220" text-anchor="middle" fill="#8E8A80" font-size="9" font-family="monospace">4.0m</text>
+          <text x="595" y="220" text-anchor="middle" fill="#8E8A80" font-size="9" font-family="monospace">6.0m</text>
+
+          <!-- Godox iM30 Flash Light Cone -->
+          <polygon points="94,96 ${reachX.toFixed(1)},12 ${reachX.toFixed(1)},180" fill="url(#imFlashBeam)"/>
+
+          <!-- Photographer (Left) with Leica M6 + Godox iM30 -->
+          <g transform="translate(56, 182)">
+            <!-- Legs & shoes -->
+            <rect x="-12" y="-36" width="9" height="36" rx="3" fill="#27272A"/>
+            <rect x="3" y="-36" width="9" height="36" rx="3" fill="#27272A"/>
+            <!-- Torso -->
+            <rect x="-16" y="-82" width="32" height="50" rx="8" fill="#3F3F46"/>
+            <!-- Head -->
+            <circle cx="0" cy="-98" r="14" fill="#E5B99C"/>
+            <path d="M -14 -101 C -13 -115, 13 -115, 14 -101 Z" fill="#18181B"/>
+            <!-- Camera M6 -->
+            <rect x="14" y="-82" width="20" height="13" rx="2" fill="#D4D4D8" stroke="#27272A" stroke-width="1"/>
+            <rect x="34" y="-79" width="7" height="7" rx="1" fill="#18181B"/>
+            <!-- Godox iM30 mini flash on hot shoe -->
+            <rect x="19" y="-93" width="13" height="11" rx="2" fill="#18181B" stroke="#FB923C" stroke-width="1"/>
+            <circle cx="33" cy="-87.5" r="4" fill="#FEF08A" opacity="0.9"/>
+            <text x="0" y="18" text-anchor="middle" fill="#D4D1C7" font-size="9.5" font-family="monospace">M6+iM30</text>
+          </g>
+
+          <!-- Subject Flat Character (Right) -->
+          <g transform="translate(${charX.toFixed(1)}, 182) scale(${charScale.toFixed(3)})">
+            <!-- Flash illumination halo -->
+            <circle cx="0" cy="-76" r="48" fill="url(#imFaceGlow)"/>
+            <!-- Ground shadow -->
+            <ellipse cx="10" cy="0" rx="20" ry="4" fill="rgba(0,0,0,0.45)"/>
+            <!-- Legs -->
+            <rect x="-11" y="-36" width="9" height="36" rx="3" fill="${underlit ? '#1E293B' : '#334155'}"/>
+            <rect x="2" y="-36" width="9" height="36" rx="3" fill="${underlit ? '#1E293B' : '#334155'}"/>
+            <!-- Torso -->
+            <rect x="-16" y="-82" width="32" height="50" rx="8" fill="${shirtCol}" stroke="${inSharpZone ? 'rgba(52,211,153,0.65)' : 'rgba(255,255,255,0.2)'}" stroke-width="1.5"/>
+            <!-- Head -->
+            <circle cx="0" cy="-98" r="14" fill="${skinCol}"/>
+            <path d="M -14 -101 C -13 -115, 13 -115, 14 -101 Z" fill="${underlit ? '#1E1B18' : '#3B2F2F'}"/>
+            <circle cx="-5" cy="-97" r="1.5" fill="#18181B"/>
+            <circle cx="4" cy="-97" r="1.5" fill="#18181B"/>
+            <!-- Exposure label badge above character -->
+            <rect x="-34" y="-140" width="68" height="19" rx="5" fill="${overblown ? 'rgba(244,63,94,0.85)' : underlit ? 'rgba(245,158,11,0.82)' : 'rgba(16,185,129,0.85)'}"/>
+            <text x="0" y="-127" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="monospace">${overblown ? '過曝爆白' : underlit ? '太暗欠曝' : '剛好準曝'}</text>
+          </g>
+        `;
+      }
+
+      // Cheat-sheet matrix: exact distance (m) for f/8 across ISO 100/200/400/800
+      const tbody = document.getElementById('im-matrix-body');
+      if (tbody) {
+        const pwrs = [1, 2, 4, 8, 16, 32, 64];
+        const isos = [100, 200, 400, 800];
+        tbody.innerHTML = pwrs.map(p => {
+          const pLabel = p === 1 ? 'Full (1/1)' : `1/${p}`;
+          const rowHi = p === imPowerDenom ? 'bg-orange-500/10' : '';
+          const cells = isos.map(iso => {
+            const g = gn100 * Math.sqrt(1 / p) * Math.sqrt(iso / 100);
+            const d = g / imAperture;
+            const hi = (p === imPowerDenom && iso === imIso) ? 'text-orange-200 font-bold ring-1 ring-inset ring-orange-400/50 rounded' : (iso === 400 ? 'text-orange-100' : 'text-[#D4D1C7]');
+            return `<td class="py-2 px-2 ${hi}">${d.toFixed(1)}m</td>`;
+          }).join('');
+          return `<tr class="${rowHi}"><td class="py-2 px-2 text-left text-white font-semibold">${pLabel}</td>${cells}</tr>`;
+        }).join('');
+      }
+    }
+
+    function openZoneSnapView() {
+      ['cover-view', 'gallery-view', 'studio-view', 'darkroom-view', 'iso-view', 'focal-view', 'aperture-view', 'negpos-view', 'meter-view', 'double-view', 'lighttable-view', 'parallax-view', 'lightbox-modal'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+      document.body.style.overflow = '';
+      document.getElementById('zonesnap-view')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderZoneSnap();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    (function bindZoneSnapUI() {
+      document.getElementById('btn-open-zonesnap-cover')?.addEventListener('click', openZoneSnapView);
+      document.getElementById('btn-open-zonesnap-gallery')?.addEventListener('click', openZoneSnapView);
+      document.getElementById('btn-zs-back-camera')?.addEventListener('click', () => {
+        document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('cover-view')?.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      document.getElementById('btn-zs-to-gallery')?.addEventListener('click', () => {
+        document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('gallery-view')?.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      document.querySelectorAll('.zs-iso-btn').forEach(b => b.addEventListener('click', () => {
+        ZoneSnapState.sunIso = parseInt(b.dataset.zsIso, 10) || 400;
+        renderZoneSnap();
+      }));
+      document.querySelectorAll('.zs-sh-btn').forEach(b => b.addEventListener('click', () => {
+        ZoneSnapState.sunShutter = parseInt(b.dataset.zsSh, 10) || 250;
+        renderZoneSnap();
+      }));
+      document.querySelectorAll('.im-iso-btn').forEach(b => b.addEventListener('click', () => {
+        ZoneSnapState.imIso = parseInt(b.dataset.imIso, 10) || 400;
+        renderZoneSnap();
+      }));
+      document.querySelectorAll('.im-pwr-btn').forEach(b => b.addEventListener('click', () => {
+        ZoneSnapState.imPowerDenom = parseInt(b.dataset.imPwr, 10) || 4;
+        renderZoneSnap();
+      }));
+      const imSlider = document.getElementById('im-dist-slider');
+      const onImSlide = (e) => {
+        ZoneSnapState.imDist = parseFloat(e.target.value) || 2.0;
+        renderZoneSnap();
+      };
+      imSlider?.addEventListener('input', onImSlide);
+      imSlider?.addEventListener('change', onImSlide);
+      document.getElementById('im-aperture-select')?.addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isFinite(val)) return;
+        ZoneSnapState.imAperture = val;
+        renderZoneSnap();
+      });
+    })();
+
   </script>
 
   

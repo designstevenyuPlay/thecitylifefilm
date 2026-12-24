@@ -397,6 +397,7 @@
         <button type="button" data-angle="hero" class="angle-btn px-2.5 py-1 rounded-full bg-white/15 text-white transition">正面</button>
         <button type="button" data-angle="back" class="angle-btn px-2.5 py-1 rounded-full text-[#989690] hover:text-white transition">背面裝片</button>
         <button type="button" data-angle="top" class="angle-btn px-2.5 py-1 rounded-full text-[#989690] hover:text-white transition">俯視</button>
+
       </div>
     </div>
 
@@ -425,10 +426,10 @@
           <!-- Interchangeable M-Mount Lens Selector -->
           <div class="mb-3 pb-3 border-b border-white/10">
             <div class="flex items-center justify-between mb-2">
-              <span id="lens-selector-heading" class="text-[11px] font-mono-tech uppercase tracking-widest text-[#989690]">選擇並安裝 M-Mount 鏡頭 (Lenses)</span>
+              <span id="lens-selector-heading" class="text-[11px] font-mono-tech uppercase tracking-widest text-[#989690]">選擇並安裝 M-Mount 鏡頭與閃光燈 (Lenses & Flash)</span>
               <button id="btn-unmount-lens" type="button" class="hidden text-[11px] font-mono-tech text-[#989690] hover:text-white transition">卸下鏡頭 (Body Only)</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               <button type="button" data-lens="15mm" class="lens-pill border border-white/10 rounded-xl px-3 py-2 text-left transition hover:border-white/35 flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-7 h-7 rounded-full bg-[#111214] border-2 border-[#E21A22] flex items-center justify-center text-[9px] font-mono-tech font-bold text-white shrink-0">15</span>
@@ -458,6 +459,18 @@
                   </div>
                 </div>
                 <span class="lens-state-badge text-[10px] font-mono-tech text-[#989690] shrink-0">安裝</span>
+              </button>
+              <button type="button" id="btn-toggle-im30-flash" class="border border-white/10 rounded-xl px-3 py-2 text-left transition hover:border-orange-400/50 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-[#18191c] border-2 border-orange-400/80 flex items-center justify-center text-orange-300 shrink-0">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-medium text-white truncate">Godox iM30 迷你閃光燈</div>
+                    <div class="text-[10px] text-[#989690] font-mono-tech truncate">單觸點熱靴 · GN16 · 1/64–Full</div>
+                  </div>
+                </div>
+                <span id="im30-state-badge" class="text-[10px] font-mono-tech text-[#989690] shrink-0">安裝</span>
               </button>
             </div>
           </div>
@@ -3727,6 +3740,10 @@
       const lensAnim = { current: null, slideProgress: 0, twistProgress: 0 };
       const vfAnim = { active: false, progress: 0 };
       let miniLensShelf = null;
+      let im30FlashGroup = null;
+      let im30FresnelMat = null;
+      let im30BurstLight = null;
+      let im30Mounted = false;
       const miniLensSlots = {};
       const miniLensHitTargets = [];
       let hoveredMiniLens = null;
@@ -6132,6 +6149,278 @@
 
 
 
+        // ---- 3D Godox iM30 Mini Hot-Shoe Flash (real-world proportional to Leica M6 W=3.68/138mm!) ----
+        im30FlashGroup = new THREE.Group();
+        im30FlashGroup.position.set(0, 0.022, 0.04); // seated flush inside Leica M6 hot shoe
+
+        // Real scale: M6=138×77×38mm vs iM30=61×45(total)×52mm -> sleek wide landscape head (~43% body width)
+        const imW = 1.48;   // body width excluding bevel (~1.53 total ≈ 42% of M6 3.68)
+        const imH = 0.62;   // boxy head height excluding bevel (~0.68 total ≈ sleek ~2.25:1 front face!)
+        const imD = 1.08;   // front-to-back depth (~1.13 total, slight front/back overhang like real M6)
+        const imBaseY = 0.21; // sits atop hot-shoe foot + knurled locking wheel + neck
+
+        // Single-contact black metal hot-shoe foot
+        const imFootMat = new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.44, metalness: 0.65 });
+        const imFootPlate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.045, 0.46), imFootMat);
+        imFootPlate.position.set(0, 0.022, -0.02);
+        im30FlashGroup.add(imFootPlate);
+
+        // Knurled circular hot-shoe locking wheel (prominent in real Leica M6 + iM30 straight-on photo!)
+        const imLockRing = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 0.072, 40),
+          new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.42, metalness: 0.35 })
+        );
+        imLockRing.position.set(0, 0.082, -0.02);
+        im30FlashGroup.add(imLockRing);
+
+        // Subtle knurl ridge lines around locking ring
+        const lockLip = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.335, 0.335, 0.044, 24),
+          new THREE.MeshStandardMaterial({ color: 0x202226, roughness: 0.5, metalness: 0.3 })
+        );
+        lockLip.position.set(0, 0.082, -0.02);
+        im30FlashGroup.add(lockLip);
+
+        // Short flared neck connecting locking ring to flash head
+        const imNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.12, 32), imFootMat);
+        imNeck.position.set(0, 0.158, -0.02);
+        im30FlashGroup.add(imNeck);
+
+        // Main smooth matte-black lower housing with rounded corners
+        const imBodyShape = new THREE.Shape();
+        const rC = 0.085;
+        imBodyShape.moveTo(-imW/2 + rC, -imD/2);
+        imBodyShape.lineTo(imW/2 - rC, -imD/2);
+        imBodyShape.quadraticCurveTo(imW/2, -imD/2, imW/2, -imD/2 + rC);
+        imBodyShape.lineTo(imW/2, imD/2 - rC);
+        imBodyShape.quadraticCurveTo(imW/2, imD/2, imW/2 - rC, imD/2);
+        imBodyShape.lineTo(-imW/2 + rC, imD/2);
+        imBodyShape.quadraticCurveTo(-imW/2, imD/2, -imW/2, imD/2 - rC);
+        imBodyShape.lineTo(-imW/2, -imD/2 + rC);
+        imBodyShape.quadraticCurveTo(-imW/2, -imD/2, -imW/2 + rC, -imD/2);
+
+        const imBodyGeo = new THREE.ExtrudeGeometry(imBodyShape, {
+          depth: imH,
+          bevelEnabled: true,
+          bevelThickness: 0.032,
+          bevelSize: 0.028,
+          bevelSegments: 4
+        });
+        imBodyGeo.rotateX(-Math.PI / 2);
+        const imShellMat = new THREE.MeshStandardMaterial({ color: 0x151619, roughness: 0.56, metalness: 0.16 });
+        const imBodyMesh = new THREE.Mesh(imBodyGeo, imShellMat);
+        imBodyMesh.position.set(0, imBaseY, 0.04);
+        imBodyMesh.castShadow = true;
+        im30FlashGroup.add(imBodyMesh);
+
+        // Procedural pebbled leatherette texture for top plate + "iM30" rear logo
+        const imTopCanvas = document.createElement('canvas');
+        imTopCanvas.width = 768; imTopCanvas.height = 560;
+        const tctx = imTopCanvas.getContext('2d');
+        tctx.fillStyle = '#17181b';
+        tctx.fillRect(0, 0, 768, 560);
+        for (let i = 0; i < 6500; i++) {
+          const px = Math.random() * 768;
+          const py = Math.random() * 560;
+          const rad = 2 + Math.random() * 4.5;
+          const shade = 14 + Math.floor(Math.random() * 25);
+          tctx.fillStyle = `rgb(${shade},${shade},${shade + 2})`;
+          tctx.beginPath(); tctx.arc(px, py, rad, 0, Math.PI * 2); tctx.fill();
+        }
+        // Dark pill recess for S1/S2 & green power/ready button
+        tctx.fillStyle = '#101114';
+        tctx.beginPath();
+        tctx.roundRect(270, 210, 220, 96, 48);
+        tctx.fill();
+        // Crisp white S1 / S2 & power labels
+        tctx.fillStyle = '#e5e7eb';
+        tctx.font = 'bold 26px monospace';
+        tctx.fillText('S1', 392, 194);
+        tctx.fillText('S2', 298, 194);
+        // iM30 white logo along rear-right corner (matching top-down real photo)
+        tctx.font = 'bold 82px sans-serif';
+        tctx.fillStyle = '#f3f4f6';
+        tctx.fillText('iM30', 478, 92);
+        // Small white dot index mark beside dial
+        tctx.beginPath(); tctx.arc(252, 260, 7, 0, Math.PI * 2); tctx.fill();
+
+        const imTopTex = new THREE.CanvasTexture(imTopCanvas);
+        imTopTex.colorSpace = THREE.SRGBColorSpace;
+        const imTopMat = new THREE.MeshStandardMaterial({
+          map: imTopTex,
+          roughness: 0.72,
+          metalness: 0.08
+        });
+        const imTopPlate = new THREE.Mesh(new THREE.PlaneGeometry(imW + 0.01, imD + 0.01), imTopMat);
+        imTopPlate.rotation.x = -Math.PI / 2;
+        imTopPlate.position.set(0, imBaseY + imH + 0.034, 0.04);
+        im30FlashGroup.add(imTopPlate);
+
+        // Bright glowing green Power / Ready button (⏻ / ⚡)
+        const greenBtnMat = new THREE.MeshStandardMaterial({
+          color: 0x34d399,
+          emissive: 0x22c55e,
+          emissiveIntensity: 1.35,
+          roughness: 0.25,
+          metalness: 0.05
+        });
+        const imGreenBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.088, 0.040, 28), greenBtnMat);
+        imGreenBtn.position.set(0.11, imBaseY + imH + 0.038, 0.02);
+        im30FlashGroup.add(imGreenBtn);
+
+        // Matte black S1/S2 mode button next to green button
+        const imModeBtn = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.074, 0.080, 0.036, 28),
+          new THREE.MeshStandardMaterial({ color: 0x242529, roughness: 0.5, metalness: 0.25 })
+        );
+        imModeBtn.position.set(-0.08, imBaseY + imH + 0.036, 0.02);
+        im30FlashGroup.add(imModeBtn);
+
+        // Square dark-red optical slave sensor window on top-front-right (+X, +Z)
+        const imSensor = new THREE.Mesh(
+          new THREE.BoxGeometry(0.135, 0.020, 0.115),
+          new THREE.MeshStandardMaterial({ color: 0x6b141a, emissive: 0x2b0508, roughness: 0.15, metalness: 0.35 })
+        );
+        imSensor.position.set(0.51, imBaseY + imH + 0.034, 0.36);
+        im30FlashGroup.add(imSensor);
+
+        // Circular knurled power dial recessed on the left (-X, shutter-dial side)
+        const dialC = document.createElement('canvas');
+        dialC.width = 512; dialC.height = 512;
+        const dctx = dialC.getContext('2d');
+        dctx.fillStyle = '#141518';
+        dctx.fillRect(0, 0, 512, 512);
+        dctx.beginPath(); dctx.arc(256, 256, 232, 0, Math.PI * 2);
+        dctx.fillStyle = '#18191d'; dctx.fill();
+        dctx.lineWidth = 6; dctx.strokeStyle = '#3f424a'; dctx.stroke();
+        const dLabels = ['Full', '1/2', '1/4', '1/8', '1/16', '1/32', '1/64'];
+        dctx.fillStyle = '#f8fafc';
+        dctx.font = 'bold 44px monospace';
+        dctx.textAlign = 'center';
+        dctx.textBaseline = 'middle';
+        dLabels.forEach((lbl, i) => {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / dLabels.length;
+          const rx = 256 + Math.cos(ang) * 158;
+          const ry = 256 + Math.sin(ang) * 158;
+          dctx.save();
+          dctx.translate(rx, ry);
+          dctx.rotate(ang + Math.PI / 2);
+          dctx.fillText(lbl, 0, 0);
+          dctx.restore();
+        });
+        const imDialTex = new THREE.CanvasTexture(dialC);
+        imDialTex.colorSpace = THREE.SRGBColorSpace;
+        const imDialMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.275, 0.285, 0.072, 48),
+          [
+            new THREE.MeshStandardMaterial({ color: 0x1b1c20, roughness: 0.42, metalness: 0.45 }),
+            new THREE.MeshStandardMaterial({ map: imDialTex, roughness: 0.48, metalness: 0.2 }),
+            new THREE.MeshStandardMaterial({ color: 0x16171a })
+          ]
+        );
+        imDialMesh.position.set(-0.46, imBaseY + imH + 0.048, 0.04);
+        imDialMesh.rotation.y = Math.PI * 0.12;
+        im30FlashGroup.add(imDialMesh);
+
+        // Front wide sleek ribbed Fresnel flash tube window (+Z facing forward!)
+        const fresC = document.createElement('canvas');
+        fresC.width = 768; fresC.height = 240;
+        const fctx = fresC.getContext('2d');
+        fctx.fillStyle = '#e5e7eb';
+        fctx.fillRect(0, 0, 768, 240);
+        for (let y = 0; y < 240; y += 8) {
+          fctx.fillStyle = y % 16 === 0 ? '#ffffff' : '#cbd5e1';
+          fctx.fillRect(0, y, 768, 4);
+        }
+        // Subtle vertical prism bars + center xenon tube glow shadow
+        const gTube = fctx.createRadialGradient(384, 120, 20, 384, 120, 260);
+        gTube.addColorStop(0, 'rgba(255,255,255,0.65)');
+        gTube.addColorStop(0.5, 'rgba(203,213,225,0.12)');
+        gTube.addColorStop(1, 'rgba(100,116,139,0.28)');
+        fctx.fillStyle = gTube;
+        fctx.fillRect(0, 0, 768, 240);
+        for (let x = 0; x < 768; x += 24) {
+          fctx.fillStyle = 'rgba(148,163,184,0.18)';
+          fctx.fillRect(x, 0, 3, 240);
+        }
+        const fresTex = new THREE.CanvasTexture(fresC);
+        fresTex.colorSpace = THREE.SRGBColorSpace;
+        im30FresnelMat = new THREE.MeshStandardMaterial({
+          map: fresTex,
+          color: 0xf8fafc,
+          emissive: 0xfff4d6,
+          emissiveIntensity: 0.08,
+          roughness: 0.16,
+          metalness: 0.15
+        });
+        const imFresnel = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.295, 0.032), im30FresnelMat);
+        imFresnel.position.set(0, imBaseY + imH * 0.59, imD/2 + 0.056);
+        im30FlashGroup.add(imFresnel);
+
+        // Dark recessed bezel around Fresnel window
+        const imBezel = new THREE.Mesh(
+          new THREE.BoxGeometry(1.16, 0.325, 0.020),
+          new THREE.MeshStandardMaterial({ color: 0x24262b, roughness: 0.4, metalness: 0.4 })
+        );
+        imBezel.position.set(0, imBaseY + imH * 0.59, imD/2 + 0.044);
+        im30FlashGroup.add(imBezel);
+
+        // Left side (-X, shutter-dial side): crisp white "Godox" logo directly below dial slot
+        const godoxC = document.createElement('canvas');
+        godoxC.width = 512; godoxC.height = 160;
+        const gctx = godoxC.getContext('2d');
+        gctx.clearRect(0, 0, 512, 160);
+        gctx.fillStyle = '#f3f4f6';
+        gctx.font = 'bold 104px sans-serif';
+        gctx.textAlign = 'center';
+        gctx.textBaseline = 'middle';
+        gctx.fillText('Godox', 256, 86);
+        const godoxTex = new THREE.CanvasTexture(godoxC);
+        godoxTex.colorSpace = THREE.SRGBColorSpace;
+        const godoxMat = new THREE.MeshBasicMaterial({ map: godoxTex, transparent: true });
+        const godoxL = new THREE.Mesh(new THREE.PlaneGeometry(0.60, 0.185), godoxMat);
+        godoxL.position.set(-imW/2 - 0.030, imBaseY + imH * 0.45, 0.04);
+        godoxL.rotation.y = -Math.PI / 2;
+        im30FlashGroup.add(godoxL);
+
+        // Right side (+X, rewind-crank side): battery door seam, raised 4x5 grip dots & small sync hole
+        const battDoor = new THREE.Mesh(
+          new THREE.BoxGeometry(0.014, imH * 0.88, 0.32),
+          new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: 0.58, metalness: 0.12 })
+        );
+        battDoor.position.set(imW/2 + 0.023, imBaseY + imH * 0.48, -0.26);
+        im30FlashGroup.add(battDoor);
+
+        const dotMat = new THREE.MeshStandardMaterial({ color: 0x2c2d32, roughness: 0.45, metalness: 0.2 });
+        const dotGeo = new THREE.SphereGeometry(0.015, 8, 8);
+        for (let row = 0; row < 5; row++) {
+          for (let col = 0; col < 4; col++) {
+            const dot = new THREE.Mesh(dotGeo, dotMat);
+            dot.position.set(
+              imW/2 + 0.030,
+              imBaseY + imH * 0.25 + row * 0.068,
+              -0.35 + col * 0.058
+            );
+            im30FlashGroup.add(dot);
+          }
+        }
+
+        const syncHole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.036, 0.036, 0.018, 16),
+          new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.9, metalness: 0.1 })
+        );
+        syncHole.rotation.z = Math.PI / 2;
+        syncHole.position.set(imW/2 + 0.026, imBaseY + imH * 0.72, 0.16);
+        im30FlashGroup.add(syncHole);
+
+        // PointLight burst for shutter flash animation
+        im30BurstLight = new THREE.PointLight(0xfff6e0, 0, 9.0);
+        im30BurstLight.position.set(0, imBaseY + imH * 0.59, imD/2 + 0.55);
+        im30FlashGroup.add(im30BurstLight);
+
+        im30FlashGroup.visible = im30Mounted;
+        hotShoeGroup.add(im30FlashGroup);
+
         cameraRoot.add(hotShoeGroup);
 
         // High-contrast vertical knurling texture + bump for the Leica M6 shutter speed dial edge
@@ -6926,6 +7215,14 @@
 
       function triggerShutterAnim() {
         mech.targetShutterPress = 1;
+        if (im30Mounted && im30FresnelMat && im30BurstLight) {
+          im30FresnelMat.emissiveIntensity = 4.2;
+          im30BurstLight.intensity = 14.0;
+          setTimeout(() => {
+            if (im30FresnelMat) im30FresnelMat.emissiveIntensity = 0.08;
+            if (im30BurstLight) im30BurstLight.intensity = 0;
+          }, 95);
+        }
         setTimeout(() => { mech.targetShutterPress = 0; }, 140);
         setTimeout(() => {
           SoundEngine.playWindLever();
@@ -7160,7 +7457,12 @@
         mountLens,
         updateFilmStockVisual,
         triggerShutterAnim,
-        runFilmLoadingSequence
+        runFilmLoadingSequence,
+        setFlashMounted: (show) => {
+          im30Mounted = !!show;
+          if (im30FlashGroup) im30FlashGroup.visible = im30Mounted;
+        },
+        isFlashMounted: () => im30Mounted
       };
     })();
 
@@ -11971,6 +12273,32 @@
         if (!Number.isFinite(val)) return;
         ZoneSnapState.imAperture = val;
         renderZoneSnap();
+      });
+    })();
+
+  
+    // ==================== 3D GODOX iM30 FLASH TOGGLE ====================
+    (function bindIm30Toggle() {
+      const btn = document.getElementById('btn-toggle-im30-flash');
+      const badge = document.getElementById('im30-state-badge');
+      if (!btn) return;
+      const syncBtn = (on) => {
+        btn.className = on
+          ? 'border border-orange-400/70 bg-orange-500/15 rounded-xl px-3 py-2 text-left transition hover:bg-orange-500/25 flex items-center justify-between gap-2.5'
+          : 'border border-white/10 rounded-xl px-3 py-2 text-left transition hover:border-orange-400/50 flex items-center justify-between gap-2.5';
+        if (badge) {
+          badge.textContent = on ? '已裝上' : '安裝';
+          badge.className = on
+            ? 'text-[10px] font-mono-tech text-orange-300 shrink-0'
+            : 'text-[10px] font-mono-tech text-[#989690] shrink-0';
+        }
+      };
+      syncBtn(false);
+      btn.addEventListener('click', () => {
+        const next = !(Leica3D.isFlashMounted && Leica3D.isFlashMounted());
+        if (Leica3D.setFlashMounted) Leica3D.setFlashMounted(next);
+        if (typeof SoundEngine !== 'undefined' && SoundEngine.playMetalLatch) SoundEngine.playMetalLatch();
+        syncBtn(next);
       });
     })();
 

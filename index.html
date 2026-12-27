@@ -362,6 +362,12 @@
           <span id="btn-zonesnap-cover-text">盲拍閃燈</span>
         </button>
 
+        <!-- Open Fujifilm Japanese Film Simulation Lab -->
+        <button id="btn-open-fuji-cover" type="button" class="glass-panel hover:border-teal-400/50 hover:bg-teal-500/10 transition px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5 text-teal-300"></i>
+          <span id="btn-fuji-cover-text">富士日系</span>
+        </button>
+
         <!-- Buy Me a Coffee (PayMe QR) -->
         <button id="btn-open-coffee-cover" type="button" class="glass-panel hover:border-red-400/50 hover:bg-red-500/10 transition px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <i data-lucide="coffee" class="w-3.5 h-3.5 text-red-300"></i>
@@ -684,6 +690,12 @@
           <button id="btn-open-zonesnap-gallery" type="button" class="shrink-0 border border-orange-400/30 hover:border-orange-400/60 hover:bg-orange-500/10 text-orange-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="zap" class="w-4 h-4 text-orange-300"></i>
             <span id="btn-zonesnap-gallery-text">盲拍閃燈</span>
+          </button>
+
+          <!-- Open Fujifilm Japanese Film Simulation Lab -->
+          <button id="btn-open-fuji-gallery" type="button" class="shrink-0 border border-teal-400/30 hover:border-teal-400/60 hover:bg-teal-500/10 text-teal-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="wand-2" class="w-4 h-4 text-teal-300"></i>
+            <span id="btn-fuji-gallery-text">富士日系</span>
           </button>
 
           <!-- Buy Me a Coffee (PayMe QR) -->
@@ -2918,6 +2930,170 @@
             </div>
           </div>
         </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 14: FUJIFILM JAPANESE FILM SIMULATION LAB ==================== -->
+  <section id="fuji-view" class="hidden min-h-screen bg-[#0D0C0B] text-[#F5F4F0] pb-20 overflow-x-hidden">
+    <header class="sticky top-0 z-30 bg-[#0D0C0B]/95 backdrop-blur-xl border-b border-teal-400/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <button id="btn-fuji-back-camera" type="button" class="glass-panel hover:bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>返回相機</span>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+          <h2 class="text-sm sm:text-base font-semibold tracking-wide truncate">富士日系調色室</h2>
+          <span class="hidden md:inline text-[10px] font-mono-tech text-teal-300/70 tracking-widest uppercase">FUJI FILM SIM</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-fuji-to-gallery" type="button" class="hidden sm:inline-flex border border-white/15 hover:border-white/40 text-[#C8C6C0] hover:text-white text-xs px-3 py-1.5 rounded-lg transition whitespace-nowrap">作品集</button>
+          <button id="btn-fuji-save" type="button" class="bg-teal-500 hover:bg-teal-400 text-[#0A0A0B] font-semibold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>下載 PNG</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+      <div class="mb-5">
+        <p class="text-[11px] font-mono-tech uppercase tracking-widest text-teal-300/80 mb-1">LOCAL CANVAS COLOR SCIENCE · 100% PRIVATE</p>
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">手機相片一鍵變富士日系菲林味</h3>
+        <p class="text-xs sm:text-sm text-[#A8A6A0] mt-1">所有調色全喺你手機／電腦瀏覽器本地完成，唔會上載相片。支援經典正片、經典負片 NC、日系空氣感、Eterna 電影感同 Acros 黑白。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Canvas Preview & Gallery Strip (min-w-0 prevents desktop grid blowout!) -->
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <div id="fuji-dropzone" class="relative rounded-2xl border border-white/10 bg-[#121215] overflow-hidden flex items-center justify-center min-h-[320px] sm:min-h-[430px] p-3">
+            <canvas id="fuji-canvas" class="max-w-full max-h-[62vh] rounded-lg shadow-2xl object-contain"></canvas>
+
+            <!-- Floating Compare & Badge -->
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span id="fuji-active-badge" class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur border border-teal-400/40 text-[11px] font-mono-tech text-teal-200">Classic Chrome</span>
+            </div>
+            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+              <button id="btn-fuji-compare" type="button" class="px-2.5 py-1 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur border border-white/20 text-[11px] text-white transition flex items-center gap-1">
+                <i data-lucide="eye" class="w-3 h-3"></i>
+                <span>對比原圖</span>
+              </button>
+              <label for="fuji-file-input" class="cursor-pointer px-2.5 py-1 rounded-full bg-teal-500/90 hover:bg-teal-400 text-[#0A0A0B] font-semibold text-[11px] transition flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3"></i>
+                <span>揀相 / 影相</span>
+              </label>
+              <input id="fuji-file-input" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Recipe info bar -->
+          <div class="rounded-xl border border-white/10 bg-[#141418] p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono-tech text-teal-300/80 uppercase">目前配方特性</div>
+              <p id="fuji-recipe-desc" class="text-xs text-[#D5D3CD] mt-0.5">經典正片（Classic Chrome）：降低紅藍飽和、深沉天空藍與微暖高光，最有日系雜誌街拍感。</p>
+            </div>
+            <span id="fuji-wb-readout" class="text-[11px] font-mono-tech px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[#C8C6C0] shrink-0">WB R0 / B0 · EV 0.0</span>
+          </div>
+
+          <!-- Gallery Quick Picker -->
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-3.5">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-medium text-[#C8C6C0]">從作品集揀相試色（或按右上角上載手機相片）</span>
+              <label for="fuji-file-input" class="cursor-pointer text-[11px] text-teal-300 hover:text-teal-200 font-medium">+ 上傳其他相片</label>
+            </div>
+            <div id="fuji-thumb-strip" class="flex gap-2 overflow-x-auto pb-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Right: Fuji Recipe & Fine Controls -->
+        <aside class="lg:col-span-5 relative z-10 rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-5 space-y-5">
+          <div>
+            <div class="text-xs font-semibold text-white mb-2.5 flex items-center justify-between">
+              <span>1. 選擇富士日系配方 (Film Simulation)</span>
+              <span class="text-[10px] font-mono-tech text-teal-300/80">5 RECIPES</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2" id="fuji-preset-grid">
+              <button type="button" data-fuji="chrome" class="fuji-preset-btn border border-teal-400/70 bg-teal-500/15 rounded-xl px-3 py-2 text-left transition">
+                <div class="text-xs font-semibold text-white pointer-events-none">Classic Chrome</div>
+                <div class="text-[10px] text-teal-200/80 pointer-events-none">經典正片 · 雜誌街拍</div>
+              </button>
+              <button type="button" data-fuji="classicneg" class="fuji-preset-btn border border-white/10 hover:border-white/30 bg-white/[0.02] rounded-xl px-3 py-2 text-left transition">
+                <div class="text-xs font-semibold text-white pointer-events-none">Classic Neg.</div>
+                <div class="text-[10px] text-[#989690] pointer-events-none">經典負片 · 暖高光青暗部</div>
+              </button>
+              <button type="button" data-fuji="airyjp" class="fuji-preset-btn border border-white/10 hover:border-white/30 bg-white/[0.02] rounded-xl px-3 py-2 text-left transition">
+                <div class="text-xs font-semibold text-white pointer-events-none">日系空氣感</div>
+                <div class="text-[10px] text-[#989690] pointer-events-none">PRO Neg. · 清透偏青亮調</div>
+              </button>
+              <button type="button" data-fuji="eterna" class="fuji-preset-btn border border-white/10 hover:border-white/30 bg-white/[0.02] rounded-xl px-3 py-2 text-left transition">
+                <div class="text-xs font-semibold text-white pointer-events-none">Eterna 電影</div>
+                <div class="text-[10px] text-[#989690] pointer-events-none">柔滑低反差 · 電影灰綠</div>
+              </button>
+              <button type="button" data-fuji="acros" class="fuji-preset-btn border border-white/10 hover:border-white/30 bg-white/[0.02] rounded-xl px-3 py-2 text-left transition col-span-2 sm:col-span-1 lg:col-span-2">
+                <div class="text-xs font-semibold text-white pointer-events-none">Acros 黑白</div>
+                <div class="text-[10px] text-[#989690] pointer-events-none">細膩銀鹽微粒 · 深邃黑階</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 pt-2 border-t border-white/10">
+            <div class="text-xs font-semibold text-white">2. 富士機身參數微調</div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">濾鏡強度 (Strength)</span>
+                <span id="fuji-val-strength" class="font-mono-tech text-teal-300">100%</span>
+              </div>
+              <input id="fuji-slider-strength" type="range" min="0" max="100" step="1" value="100" class="w-full accent-teal-400" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">曝光空氣感 (Exposure)</span>
+                <span id="fuji-val-exp" class="font-mono-tech text-teal-300">0.0 EV</span>
+              </div>
+              <input id="fuji-slider-exp" type="range" min="-10" max="10" step="1" value="0" class="w-full accent-teal-400" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">白平衡偏移 · 紅 ↔ 青 (WB R/C)</span>
+                <span id="fuji-val-wbr" class="font-mono-tech text-teal-300">0</span>
+              </div>
+              <input id="fuji-slider-wbr" type="range" min="-5" max="5" step="1" value="0" class="w-full accent-teal-400" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">白平衡偏移 · 藍 ↔ 暖黃 (WB B/Y)</span>
+                <span id="fuji-val-wbb" class="font-mono-tech text-teal-300">0</span>
+              </div>
+              <input id="fuji-slider-wbb" type="range" min="-5" max="5" step="1" value="0" class="w-full accent-teal-400" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">柔光空氣暈 (Pro-Mist Bloom)</span>
+                <span id="fuji-val-bloom" class="font-mono-tech text-teal-300">20%</span>
+              </div>
+              <input id="fuji-slider-bloom" type="range" min="0" max="100" step="1" value="20" class="w-full accent-teal-400" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-[#C8C6C0]">富士微粒 (Film Grain)</span>
+                <span id="fuji-val-grain" class="font-mono-tech text-teal-300">22%</span>
+              </div>
+              <input id="fuji-slider-grain" type="range" min="0" max="100" step="1" value="22" class="w-full accent-teal-400" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button id="btn-fuji-reset" type="button" class="flex-1 border border-white/15 hover:border-white/35 text-xs text-[#C8C6C0] hover:text-white py-2.5 rounded-xl transition">重設此配方</button>
+            <button id="btn-fuji-save-bottom" type="button" class="flex-1 bg-teal-500 hover:bg-teal-400 text-[#0A0A0B] font-semibold text-xs py-2.5 rounded-xl transition">儲存日系相片 (PNG)</button>
+          </div>
+        </aside>
       </div>
     </main>
   </section>
@@ -9676,7 +9852,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
       document.getElementById('darkroom-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       populateD76Thumbs();
@@ -10053,7 +10229,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
       document.getElementById('iso-view')?.classList.remove('hidden');
       document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -10188,7 +10364,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
       document.getElementById('focal-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (window.lucide) lucide.createIcons();
@@ -10408,7 +10584,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
       document.getElementById('aperture-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateApertureSim();
@@ -10659,7 +10835,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
       document.getElementById('negpos-view')?.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (window.lucide) lucide.createIcons();
@@ -10974,7 +11150,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -10983,7 +11159,7 @@
       document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -11219,7 +11395,7 @@
         document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -11227,7 +11403,7 @@
         document.getElementById('double-view')?.classList.add('hidden');
       document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -11544,7 +11720,7 @@
         releaseLtWakeLock();
         document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -11552,7 +11728,7 @@
         releaseLtWakeLock();
         document.getElementById('lighttable-view')?.classList.add('hidden');
       document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -11944,13 +12120,13 @@
       document.getElementById('btn-open-parallax-gallery')?.addEventListener('click', openParallaxView);
       document.getElementById('btn-px-back-camera')?.addEventListener('click', () => {
         document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
       document.getElementById('btn-px-to-gallery')?.addEventListener('click', () => {
         document.getElementById('parallax-view')?.classList.add('hidden');
-      document.getElementById('zonesnap-view')?.classList.add('hidden');
+      document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -12235,12 +12411,12 @@
       document.getElementById('btn-open-zonesnap-cover')?.addEventListener('click', openZoneSnapView);
       document.getElementById('btn-open-zonesnap-gallery')?.addEventListener('click', openZoneSnapView);
       document.getElementById('btn-zs-back-camera')?.addEventListener('click', () => {
-        document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('cover-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
       document.getElementById('btn-zs-to-gallery')?.addEventListener('click', () => {
-        document.getElementById('zonesnap-view')?.classList.add('hidden');
+        document.getElementById('zonesnap-view')?.classList.add('hidden'); document.getElementById('fuji-view')?.classList.add('hidden');
         document.getElementById('gallery-view')?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -12303,12 +12479,429 @@
     })();
 
   
+
+    /* ==================== FUJIFILM JAPANESE FILM SIMULATION LAB ==================== */
+    (function setupFujiLab() {
+      const RECIPES = {
+        chrome: {
+          name: 'Classic Chrome',
+          desc: '經典正片（Classic Chrome）：降低紅藍飽和、深沉天空藍與微暖高光，最有日系雜誌街拍感。',
+          exp: 0, wbr: 1, wbb: -1, bloom: 20, grain: 22,
+          sat: 0.84, contrast: 1.09, blackLift: 8,
+          shTint: [-5, 2, 7], hiTint: [7, 4, -4], chromeBlue: 0.14, bw: false
+        },
+        classicneg: {
+          name: 'Classic Neg.',
+          desc: '經典負片（Classic Neg. / NC）：高光帶暖琥珀、暗部泛青綠偏色、對比硬淨，好啱街拍與懷舊建築。',
+          exp: 0, wbr: 2, wbb: -2, bloom: 24, grain: 30,
+          sat: 0.92, contrast: 1.18, blackLift: 6,
+          shTint: [-10, 6, 9], hiTint: [13, 5, -10], chromeBlue: 0.18, bw: false
+        },
+        airyjp: {
+          name: '日系空氣感',
+          desc: '日系清新空氣感（PRO Neg. / 400H 風格）：微過曝提亮、柔和低反差、白平衡偏清冷藍綠，膚色通透。',
+          exp: 3, wbr: -2, wbb: 2, bloom: 35, grain: 16,
+          sat: 0.90, contrast: 0.93, blackLift: 15,
+          shTint: [-6, 6, 12], hiTint: [-2, 4, 7], chromeBlue: 0.06, bw: false
+        },
+        eterna: {
+          name: 'Eterna 電影',
+          desc: 'Eterna 電影膠片：極致柔和低反差與灰青陰影，保留大量暗部細節，陰天或人像極具電影氛圍。',
+          exp: 1, wbr: -1, wbb: 1, bloom: 28, grain: 20,
+          sat: 0.76, contrast: 0.88, blackLift: 18,
+          shTint: [-7, 5, 8], hiTint: [3, 2, -2], chromeBlue: 0.10, bw: false
+        },
+        acros: {
+          name: 'Acros 黑白',
+          desc: 'Acros 經典黑白：深沉紮實暗部、滑順中間調與細緻銀鹽顆粒，街拍人像同光影極具立體感。',
+          exp: 0, wbr: 0, wbb: 0, bloom: 18, grain: 34,
+          sat: 0.0, contrast: 1.22, blackLift: 4,
+          shTint: [0, 0, 2], hiTint: [2, 2, 0], chromeBlue: 0, bw: true
+        }
+      };
+
+      const FujiState = {
+        recipe: 'chrome',
+        strength: 100,
+        exp: 0,
+        wbr: 1,
+        wbb: -1,
+        bloom: 20,
+        grain: 22,
+        compare: false,
+        img: null,
+        baseCanvas: null,
+        thumbBuilt: false
+      };
+
+      function clamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+      function loadImageToFuji(src) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          FujiState.img = img;
+          const maxDim = 1280;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            const sc = maxDim / Math.max(w, h);
+            w = Math.round(w * sc);
+            h = Math.round(h * sc);
+          }
+          const off = document.createElement('canvas');
+          off.width = w; off.height = h;
+          off.getContext('2d').drawImage(img, 0, 0, w, h);
+          FujiState.baseCanvas = off;
+          renderFujiCanvas();
+        };
+        img.src = src;
+      }
+
+      function renderFujiCanvas() {
+        const canvas = document.getElementById('fuji-canvas');
+        if (!canvas || !FujiState.baseCanvas) return;
+        const src = FujiState.baseCanvas;
+        const w = src.width, h = src.height;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w; canvas.height = h;
+        }
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(src, 0, 0);
+
+        if (FujiState.compare || FujiState.strength <= 0) return;
+
+        const r = RECIPES[FujiState.recipe] || RECIPES.chrome;
+        const mix = FujiState.strength / 100;
+        const expMul = Math.pow(2, FujiState.exp / 10);
+        const wbrShift = FujiState.wbr * 4.2;
+        const wbbShift = FujiState.wbb * 4.2;
+
+        let imgData;
+        try {
+          imgData = ctx.getImageData(0, 0, w, h);
+        } catch (e) {
+          return;
+        }
+        const d = imgData.data;
+        const grainAmt = FujiState.grain * 0.42;
+
+        // Deterministic fast PRNG for crisp film grain
+        let seed = 1337;
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) | 0;
+          return ((seed >>> 0) / 4294967296) - 0.5;
+        };
+
+        for (let i = 0; i < d.length; i += 4) {
+          const or = d[i], og = d[i + 1], ob = d[i + 2];
+          let pr = or * expMul;
+          let pg = og * expMul;
+          let pb = ob * expMul;
+
+          // Highlight roll-off compression (film shoulder)
+          if (pr > 215) pr = 215 + (pr - 215) * 0.62;
+          if (pg > 215) pg = 215 + (pg - 215) * 0.62;
+          if (pb > 215) pb = 215 + (pb - 215) * 0.62;
+
+          // S-curve contrast around midpoint 124
+          pr = (pr - 124) * r.contrast + 124;
+          pg = (pg - 124) * r.contrast + 124;
+          pb = (pb - 124) * r.contrast + 124;
+
+          // Film black floor lift
+          pr = r.blackLift + pr * (1 - r.blackLift / 255);
+          pg = r.blackLift + pg * (1 - r.blackLift / 255);
+          pb = r.blackLift + pb * (1 - r.blackLift / 255);
+
+          const lum = 0.299 * pr + 0.587 * pg + 0.114 * pb;
+          const lumN = Math.max(0, Math.min(1, lum / 255));
+
+          if (r.bw) {
+            // Acros monochrome with subtle yellow-filter sky depth
+            const bwLum = 0.27 * pr + 0.61 * pg + 0.12 * pb;
+            pr = bwLum; pg = bwLum; pb = bwLum;
+          } else {
+            // Color Chrome blue/red depth darkening
+            if (r.chromeBlue > 0 && pb > pr && pb > pg) {
+              const blueDom = (pb - Math.max(pr, pg)) / 255;
+              const darken = 1 - blueDom * r.chromeBlue * 1.4;
+              pr *= darken; pg *= darken; pb *= darken;
+            }
+            // Saturation adjustment
+            pr = lum + (pr - lum) * r.sat;
+            pg = lum + (pg - lum) * r.sat;
+            pb = lum + (pb - lum) * r.sat;
+
+            // Split-tone shadows & highlights
+            const shW = Math.pow(1 - lumN, 1.5);
+            const hiW = Math.pow(lumN, 1.4);
+            pr += r.shTint[0] * shW + r.hiTint[0] * hiW;
+            pg += r.shTint[1] * shW + r.hiTint[1] * hiW;
+            pb += r.shTint[2] * shW + r.hiTint[2] * hiW;
+
+            // Fujifilm WB Shift (R-C & B-Y)
+            pr += wbrShift - wbbShift * 0.45;
+            pg += -wbrShift * 0.25 + wbbShift * 0.15;
+            pb += wbbShift - wbrShift * 0.35;
+          }
+
+          // Subtle organic grain weighted toward midtones
+          if (grainAmt > 0.5) {
+            const midMask = 1 - Math.abs(lumN - 0.5) * 1.3;
+            const gVal = rand() * grainAmt * Math.max(0.25, midMask);
+            pr += gVal; pg += gVal; pb += gVal;
+          }
+
+          pr = clamp(pr); pg = clamp(pg); pb = clamp(pb);
+          d[i]     = or + (pr - or) * mix;
+          d[i + 1] = og + (pg - og) * mix;
+          d[i + 2] = ob + (pb - ob) * mix;
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        // Highlight Pro-Mist Bloom pass (softens phone digital oversharpening!)
+        const bloomAmt = (FujiState.bloom / 100) * mix;
+        if (bloomAmt > 0.02) {
+          const bw = Math.max(64, Math.round(w / 6));
+          const bh = Math.max(64, Math.round(h / 6));
+          const bCan = document.createElement('canvas');
+          bCan.width = bw; bCan.height = bh;
+          const bCtx = bCan.getContext('2d');
+          bCtx.filter = 'blur(8px) brightness(1.08)';
+          bCtx.drawImage(canvas, 0, 0, bw, bh);
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = bloomAmt * 0.28;
+          ctx.drawImage(bCan, 0, 0, w, h);
+          ctx.restore();
+        }
+      }
+
+      function syncFujiUI() {
+        const r = RECIPES[FujiState.recipe] || RECIPES.chrome;
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+
+        setT('fuji-active-badge', FujiState.compare ? 'Original' : r.name);
+        setT('fuji-recipe-desc', r.desc);
+        const expStr = (FujiState.exp > 0 ? '+' : '') + (FujiState.exp / 10).toFixed(1) + ' EV';
+        setT('fuji-wb-readout', `WB R${FujiState.wbr >= 0 ? '+' : ''}${FujiState.wbr} / B${FujiState.wbb >= 0 ? '+' : ''}${FujiState.wbb} · EV ${expStr}`);
+
+        setT('fuji-val-strength', `${FujiState.strength}%`);
+        setT('fuji-val-exp', expStr);
+        setT('fuji-val-wbr', (FujiState.wbr > 0 ? '+' : '') + FujiState.wbr);
+        setT('fuji-val-wbb', (FujiState.wbb > 0 ? '+' : '') + FujiState.wbb);
+        setT('fuji-val-bloom', `${FujiState.bloom}%`);
+        setT('fuji-val-grain', `${FujiState.grain}%`);
+
+        setV('fuji-slider-strength', FujiState.strength);
+        setV('fuji-slider-exp', FujiState.exp);
+        setV('fuji-slider-wbr', FujiState.wbr);
+        setV('fuji-slider-wbb', FujiState.wbb);
+        setV('fuji-slider-bloom', FujiState.bloom);
+        setV('fuji-slider-grain', FujiState.grain);
+
+        document.querySelectorAll('.fuji-preset-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-fuji') === FujiState.recipe;
+          btn.className = active
+            ? 'fuji-preset-btn border border-teal-400/70 bg-teal-500/15 rounded-xl px-3 py-2 text-left transition' + (btn.getAttribute('data-fuji') === 'acros' ? ' col-span-2 sm:col-span-1 lg:col-span-2' : '')
+            : 'fuji-preset-btn border border-white/10 hover:border-white/30 bg-white/[0.02] rounded-xl px-3 py-2 text-left transition' + (btn.getAttribute('data-fuji') === 'acros' ? ' col-span-2 sm:col-span-1 lg:col-span-2' : '');
+        });
+
+        const cmpBtn = document.getElementById('btn-fuji-compare');
+        if (cmpBtn) {
+          cmpBtn.classList.toggle('bg-teal-500', FujiState.compare);
+          cmpBtn.classList.toggle('text-[#0A0A0B]', FujiState.compare);
+        }
+      }
+
+      function applyFujiPreset(key) {
+        const r = RECIPES[key] || RECIPES.chrome;
+        FujiState.recipe = key;
+        FujiState.strength = 100;
+        FujiState.exp = r.exp;
+        FujiState.wbr = r.wbr;
+        FujiState.wbb = r.wbb;
+        FujiState.bloom = r.bloom;
+        FujiState.grain = r.grain;
+        FujiState.compare = false;
+        syncFujiUI();
+        renderFujiCanvas();
+      }
+
+      function buildFujiThumbs() {
+        const strip = document.getElementById('fuji-thumb-strip');
+        if (!strip || FujiState.thumbBuilt) return;
+        const photos = (typeof PHOTOS !== 'undefined' && Array.isArray(PHOTOS)) ? PHOTOS : [];
+        if (!photos.length) return;
+        FujiState.thumbBuilt = true;
+        strip.innerHTML = photos.map((p, idx) => `
+          <button type="button" data-fuji-idx="${idx}" class="shrink-0 w-14 h-14 rounded-lg overflow-hidden border border-white/15 hover:border-teal-400 transition">
+            <img src="${p.src}" alt="" class="w-full h-full object-cover pointer-events-none" loading="lazy" />
+          </button>
+        `).join('');
+        strip.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-fuji-idx]');
+          if (!btn) return;
+          const idx = parseInt(btn.getAttribute('data-fuji-idx'), 10);
+          if (photos[idx]) loadImageToFuji(photos[idx].src);
+        });
+        if (!FujiState.img && photos[0]) {
+          loadImageToFuji(photos[0].src);
+        }
+      }
+
+      function saveFujiPng() {
+        const canvas = document.getElementById('fuji-canvas');
+        if (!canvas || !FujiState.baseCanvas) return;
+        const fname = `thecitylife_fuji_${FujiState.recipe}_${Date.now()}.png`;
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const dataUrl = canvas.toDataURL('image/png');
+          if (typeof openSaveImageModal === 'function') {
+            openSaveImageModal(blob, dataUrl, fname, '儲存富士日系相片 (PNG)');
+          } else {
+            const a = document.createElement('a');
+            a.href = dataUrl; a.download = fname; a.click();
+          }
+        }, 'image/png');
+      }
+
+      function openFujiView() {
+        ['cover-view', 'gallery-view', 'studio-view', 'darkroom-view', 'iso-view', 'focal-view', 'aperture-view', 'negpos-view', 'meter-view', 'double-view', 'lighttable-view', 'parallax-view', 'zonesnap-view', 'lightbox-modal'].forEach(id => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
+        document.body.style.overflow = '';
+        document.getElementById('fuji-view')?.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        buildFujiThumbs();
+        syncFujiUI();
+        if (FujiState.baseCanvas) renderFujiCanvas();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        if (typeof window.__runGlobalI18n === 'function') window.__runGlobalI18n();
+      }
+
+      function bindFujiUI() {
+        document.getElementById('btn-open-fuji-cover')?.addEventListener('click', openFujiView);
+        document.getElementById('btn-open-fuji-gallery')?.addEventListener('click', openFujiView);
+        document.getElementById('btn-fuji-back-camera')?.addEventListener('click', () => {
+          document.getElementById('fuji-view')?.classList.add('hidden');
+          document.getElementById('cover-view')?.classList.remove('hidden');
+          document.body.style.overflow = '';
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+        document.getElementById('btn-fuji-to-gallery')?.addEventListener('click', () => {
+          document.getElementById('fuji-view')?.classList.add('hidden');
+          if (typeof switchToGallery === 'function') switchToGallery();
+          else document.getElementById('gallery-view')?.classList.remove('hidden');
+        });
+
+        document.getElementById('fuji-preset-grid')?.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.fuji-preset-btn');
+          if (!btn) return;
+          applyFujiPreset(btn.getAttribute('data-fuji'));
+          if (typeof window.__runGlobalI18n === 'function') window.__runGlobalI18n();
+        });
+
+        const wireSlider = (id, key) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const onChange = () => {
+            FujiState[key] = parseInt(el.value, 10) || 0;
+            FujiState.compare = false;
+            syncFujiUI();
+            renderFujiCanvas();
+          };
+          el.addEventListener('input', onChange);
+          el.addEventListener('change', onChange);
+        };
+        wireSlider('fuji-slider-strength', 'strength');
+        wireSlider('fuji-slider-exp', 'exp');
+        wireSlider('fuji-slider-wbr', 'wbr');
+        wireSlider('fuji-slider-wbb', 'wbb');
+        wireSlider('fuji-slider-bloom', 'bloom');
+        wireSlider('fuji-slider-grain', 'grain');
+
+        document.getElementById('btn-fuji-compare')?.addEventListener('click', () => {
+          FujiState.compare = !FujiState.compare;
+          syncFujiUI();
+          renderFujiCanvas();
+        });
+        document.getElementById('btn-fuji-reset')?.addEventListener('click', () => applyFujiPreset(FujiState.recipe));
+        document.getElementById('btn-fuji-save')?.addEventListener('click', saveFujiPng);
+        document.getElementById('btn-fuji-save-bottom')?.addEventListener('click', saveFujiPng);
+
+        const fileInput = document.getElementById('fuji-file-input');
+        fileInput?.addEventListener('change', (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (re) => loadImageToFuji(re.target.result);
+          reader.readAsDataURL(file);
+        });
+
+        const dz = document.getElementById('fuji-dropzone');
+        if (dz) {
+          dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-teal-400'); });
+          dz.addEventListener('dragleave', () => dz.classList.remove('border-teal-400'));
+          dz.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dz.classList.remove('border-teal-400');
+            const file = e.dataTransfer?.files?.[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (re) => loadImageToFuji(re.target.result);
+            reader.readAsDataURL(file);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFujiUI);
+      else bindFujiUI();
+      window.openFujiView = openFujiView;
+    })();
+    /* ==================== END FUJIFILM JAPANESE FILM SIMULATION LAB ==================== */
+
 /* ==================== GLOBAL 5-LANG ENGINE ==================== */
     (function setupGlobalFiveLang() {
       const LANG_BADGE_MAP = { zh: '繁中', zhs: '简中', en: 'EN', ja: '日本語', th: 'ไทย' };
 
       // Complete 4-language phrase table: [zh, en, ja, th] (sorted longest-first at runtime)
       const PHRASES = [
+        // Fujifilm Japanese Film Simulation Lab
+        ['富士日系調色室', 'Fuji Japanese Film Sim', '富士フィルム調色室', 'ห้องแต่งสีฟิล์มฟูจิญี่ปุ่น'],
+        ['富士日系', 'Fuji JP', '富士フィルム', 'ฟิล์มญี่ปุ่น'],
+        ['手機相片一鍵變富士日系菲林味', 'Turn Phone Photos into Fujifilm Japanese Film Look', 'スマホ写真を一発で富士フィルム風の色味に', 'เปลี่ยนรูปมือถือเป็นโทนฟิล์มฟูจิญี่ปุ่นในคลิกเดียว'],
+        ['所有調色全喺你手機／電腦瀏覽器本地完成，唔會上載相片。支援經典正片、經典負片 NC、日系空氣感、Eterna 電影感同 Acros 黑白。', '100% local browser color grading — zero upload. Includes Classic Chrome, Classic Neg., Airy JP, Eterna & Acros.', 'すべてブラウザ内で完結（送信なし）。Classic Chrome・Classic Neg.・エアリー・Eterna・Acros対応。', 'แต่งสีในเบราว์เซอร์ 100% ไม่อัปโหลดรูป รองรับ Classic Chrome, Classic Neg., Airy JP, Eterna และ Acros'],
+        ['揀相 / 影相', 'Photo / Camera', '写真を選ぶ', 'เลือกรูป / ถ่าย'],
+        ['目前配方特性', 'Active Recipe Notes', '現在のレシピ特性', 'ลักษณะสูตรสีปัจจุบัน'],
+        ['經典正片（Classic Chrome）：降低紅藍飽和、深沉天空藍與微暖高光，最有日系雜誌街拍感。', 'Classic Chrome: muted reds/blues, deep sky luminance & warm highlights for magazine-style street look.', 'Classic Chrome：赤青を抑えた深い空と温かみのあるハイライト、雑誌風スナップに最適。', 'Classic Chrome: ลดความอิ่มสีแดง-ฟ้า ท้องฟ้าเข้มลึก ไฮไลต์อุ่น สไตล์นิตยสารญี่ปุ่น'],
+        ['經典負片（Classic Neg. / NC）：高光帶暖琥珀、暗部泛青綠偏色、對比硬淨，好啱街拍與懷舊建築。', 'Classic Neg. (NC): warm amber highlights, cool cyan-teal shadows & punchy contrast for nostalgic street scenes.', 'Classic Neg.：暖色ハイライトと青緑のシャドウ、メリハリのある街撮りネガ調。', 'Classic Neg. (NC): ไฮไลต์อุ่นอำพัน เงาอมเขียวฟ้า คอนทราสต์ชัด เหมาะกับสตรีทและตึกเก่า'],
+        ['日系清新空氣感（PRO Neg. / 400H 風格）：微過曝提亮、柔和低反差、白平衡偏清冷藍綠，膚色通透。', 'Airy Japanese (PRO Neg. / 400H): airy +EV lift, soft low contrast, cool mint-blue cast & clean skin tones.', '日系エアリー（PRO Neg.風）：明るめ露出・低コントラスト・爽やかな青緑トーンで透明感アップ。', 'โทนญี่ปุ่นโปร่งสบาย (PRO Neg. / 400H): สว่างนุ่ม คอนทราสต์ต่ำ อมฟ้ามิ้นต์ ผิวใสเป็นธรรมชาติ'],
+        ['Eterna 電影膠片：極致柔和低反差與灰青陰影，保留大量暗部細節，陰天或人像極具電影氛圍。', 'Eterna Cinema: ultra-gentle contrast, lifted slate-teal shadows & rich shadow detail for overcast or portraits.', 'Eterna シネマ：極めて柔らかな階調と青灰シャドウ、曇天やポートレートに映画的雰囲気を。', 'Eterna ฟิล์มหนัง: คอนทราสต์นุ่มมาก เงาเทาอมฟ้า เก็บรายละเอียดดี เหมาะกับวันครึ้มและพอร์ตเทรต'],
+        ['Acros 經典黑白：深沉紮實暗部、滑順中間調與細緻銀鹽顆粒，街拍人像同光影極具立體感。', 'Acros B&W: deep solid blacks, silky midtones & crisp silver grain for sculptural light and shadow.', 'Acros モノクロ：引き締まった黒と滑らかな中間調、繊細な銀塩粒子で立体感を演出。', 'Acros ขาวดำ: สีดำแน่นลึก โทนกลางเนียน เกรนละเอียด เหมาะกับงานแสงเงาและพอร์ตเทรต'],
+        ['從作品集揀相試色（或按右上角上載手機相片）', 'Pick a gallery photo (or upload your own above)', 'ギャラリーから選ぶ（または右上で写真をアップ）', 'เลือกรูปจากแกลเลอรี (หรืออัปโหลดรูปด้านบน)'],
+        ['1. 選擇富士日系配方 (Film Simulation)', '1. Choose Film Simulation Recipe', '1. フィルムシミュレーション選択', '1. เลือกสูตรสีฟิล์มฟูจิ'],
+        ['經典正片 · 雜誌街拍', 'Muted Street · Magazine', '定番ストリート・雑誌調', 'โทนสตรีท นิตยสาร'],
+        ['經典負片 · 暖高光青暗部', 'Warm Hi · Teal Shadow', '暖ハイライト・青緑シャドウ', 'ไฮไลต์อุ่น เงาอมฟ้าเขียว'],
+        ['日系空氣感', 'Airy JP', '日系エアリー', 'ญี่ปุ่นโปร่งใส'],
+        ['PRO Neg. · 清透偏青亮調', 'PRO Neg. · Bright & Cool', 'PRO Neg. · 透明感トーン', 'PRO Neg. · สว่างใสอมฟ้า'],
+        ['Eterna 電影', 'Eterna Cinema', 'Eterna シネマ', 'Eterna หนัง'],
+        ['柔滑低反差 · 電影灰綠', 'Soft Contrast · Cinema', '低コントラスト・映画調', 'คอนทราสต์นุ่ม โทนหนัง'],
+        ['Acros 黑白', 'Acros B&W', 'Acros モノクロ', 'Acros ขาวดำ'],
+        ['細膩銀鹽微粒 · 深邃黑階', 'Fine Grain · Deep Blacks', '繊細粒子・深い黒', 'เกรนละเอียด ดำลึก'],
+        ['2. 富士機身參數微調', '2. Camera Recipe Fine-Tuning', '2. レシピ微調整', '2. ปรับแต่งพารามิเตอร์ฟูจิ'],
+        ['濾鏡強度 (Strength)', 'Filter Strength', 'フィルター強度', 'ความเข้มฟิลเตอร์'],
+        ['曝光空氣感 (Exposure)', 'Airy Exposure', '露出・明るさ', 'ความสว่าง (Exposure)'],
+        ['白平衡偏移 · 紅 ↔ 青 (WB R/C)', 'WB Shift · Red ↔ Cyan (R/C)', 'WBシフト 赤 ↔ シアン', 'WB Shift แดง ↔ ฟ้า'],
+        ['白平衡偏移 · 藍 ↔ 暖黃 (WB B/Y)', 'WB Shift · Blue ↔ Amber (B/Y)', 'WBシフト 青 ↔ アンバー', 'WB Shift น้ำเงิน ↔ อุ่น'],
+        ['柔光空氣暈 (Pro-Mist Bloom)', 'Pro-Mist Highlight Bloom', 'ハイライト柔光 (Pro-Mist)', 'แสงฟุ้งนุ่ม (Pro-Mist)'],
+        ['富士微粒 (Film Grain)', 'Fuji Film Grain', 'フィルムグレイン', 'เกรนฟิล์มฟูจิ'],
+        ['重設此配方', 'Reset Recipe', 'レシピをリセット', 'รีเซ็ตสูตรสี'],
+        ['儲存日系相片 (PNG)', 'Save Film Photo (PNG)', '写真を保存 (PNG)', 'บันทึกรูป (PNG)'],
+        ['儲存富士日系相片 (PNG)', 'Save Fuji Photo (PNG)', '富士風写真を保存 (PNG)', 'บันทึกรูปฟูจิ (PNG)'],
+
         // Cover dock & global nav
         ['選擇並安裝 M-Mount 鏡頭與閃光燈 (Lenses & Flash)', 'Choose & Mount M-Mount Lenses & Flash', 'Mマウントレンズ・フラッシュ装着', 'เลือกและติดตั้งเลนส์ M-Mount และแฟลช'],
         ['選擇並安裝 M-Mount 鏡頭 (Lenses)', 'Choose & Mount M-Mount Lenses', 'Mマウントレンズ装着', 'เลือกและติดตั้งเลนส์ M-Mount'],
@@ -12834,7 +13427,7 @@
       function ensureSubPageLangMenus() {
         const subViews = [
           'studio-view', 'darkroom-view', 'iso-view', 'focal-view', 'aperture-view',
-          'negpos-view', 'meter-view', 'double-view', 'parallax-view', 'zonesnap-view'
+          'negpos-view', 'meter-view', 'double-view', 'parallax-view', 'zonesnap-view', 'fuji-view'
         ];
         subViews.forEach((vid) => {
           const sec = document.getElementById(vid);
